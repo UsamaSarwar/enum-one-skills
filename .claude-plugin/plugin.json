@@ -1,0 +1,17 @@
+{
+  "name": "enum-one",
+  "version": "0.1.0",
+  "description": "Use ENUM One, the Customer & Revenue Operating System by Enum Digital, from Claude: CRM, deal pipelines, inbox, reports and setup, through its MCP server, with a skill for each area.",
+  "author": {
+    "name": "Enum Digital"
+  },
+  "homepage": "https://one.enumdigital.com/docs/mcp",
+  "license": "MIT",
+  "keywords": [
+    "crm",
+    "sales",
+    "deal-pipeline",
+    "mcp",
+    "enum-one"
+  ]
+}

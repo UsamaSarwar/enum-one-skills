@@ -1,0 +1,52 @@
+---
+name: enum-one-insights
+description: Use when answering questions about an ENUM One organization's numbers through its MCP server - pipeline, forecast, win/loss, team activity, speed to lead, first vs last touch attribution, Meta ad performance and website analytics. Load the enum-one skill first.
+---
+
+# ENUM One: reports and analytics
+
+Every report tool is read only, except the custom report tools that save reports. Reports count only the records the member's role can see, the same as in the app, so two members can get different numbers. Deal reports need `deals.view`, the activity report `activities.view`, marketing reports and website analytics `contacts.view`. The plan must include Reports (website analytics: the Visitor suite).
+
+| Tool | Answers |
+|---|---|
+| `report_pipeline` | What's open in each stage now: deals, amount, weighted amount |
+| `report_forecast` | Open deals by close month: overdue, next 6 months, later, no close date |
+| `report_win_loss` | Closed won, closed lost and disqualified per month, win rate, reasons |
+| `report_activity` | Calls, meetings, emails, notes and tasks per member |
+| `report_speed_to_lead` | How fast inbound leads got a first outbound touch, by source, owner or campaign |
+| `report_attribution` | Leads, deals and closed won by Original Source (first touch) vs Latest Source (last touch) |
+| `report_ad_performance` | Meta spend per campaign vs leads, sales qualified, won, cost per lead and ROAS |
+| `report_web_overview` | Website visitors, visits, conversions, outcomes and a daily series |
+| `report_web_breakdown` | Website traffic by channel, source, campaign, landing page, country, device or outcome |
+| `get_home_summary` | The Home dashboard: open deals in the usual pipeline, 90-day win rate, open tasks, 30-day activity and website visitors (`scope`: `me` or `everyone`) |
+
+## Custom reports (My Reports)
+
+Members design their own reports in Reports → My Reports: KPIs over contacts, companies or deals, the records they count and a breakdown.
+
+| Tool | Does |
+|---|---|
+| `list_custom_reports` | The member's own reports and the shared ones, with their config and `canEdit` |
+| `run_custom_report` | A report's KPI values, its breakdown and total, for its own date range or `range`/`from`/`to` |
+| `create_custom_report` | Saves a new report (personal unless `shared: true`) |
+| `update_custom_report` | Changes name, description, sharing or the whole `config` |
+| `delete_custom_report` | Deletes it (preview first; `confirm: true` to apply) |
+
+Config: `kpis` (1–8 of `{label, metric: count|sum|avg, field, f}`), `f` (filters as groups of `{k, o, v}`: AND inside a group, OR between groups), `pipeline` (deals), `date_field`, `range` (the default date range, `all` for none) and `group` (a select, owner, Yes/No or date field; dates by month). Field keys and operators come from `list_view_fields` for the same object (`contacts`, `companies`, `deals`). Build a "Won amount" KPI as `{label: "Won Amount", metric: "sum", field: "amount", f: [[{k: "status", o: "any", v: ["won"]}]]}` after checking the status field's operators. Only the creator (or a settings manager, for a shared report) can change or delete one.
+
+Website pages, clicks, campaigns and visitors are in the enum-one-visitor skill.
+
+## Filters
+
+- **Date range** (`range`): a preset such as `today`, `yesterday`, `this_week`, `last_week`, `this_month`, `last_month`, `quarter`, `last_quarter`, `year`, `last_year`, `12m`, `all`, or `d30` (30 days up to today) and `y7` (7 days up to yesterday). Or `from` and `to` as `YYYY-MM-DD`. Days are in the organization's timezone. Reports default to the last 90 days, website analytics to 30.
+- **Pipeline** (`pipelineId`): pipeline and forecast use one pipeline (the member's usual one if left out; the answer lists the others). Win/loss covers all pipelines unless one is given.
+- **Owners** (`owners`): deal owner ids, or `me`.
+- **Website** (`websiteId`, from `list_websites`) and **internal traffic** (`internal`: `exclude` by default, `include` or `only`).
+
+## Reading the numbers
+
+- Weighted amount = amount × the deal's win probability. Amounts are in the organization's currency.
+- Win rate = won ÷ (won + lost). Disqualified deals were never real deals and never count.
+- Report the range the tool returned (`range.from`, `range.to`), not the one you asked for.
+- Empty marketing reports usually mean the data source isn't connected yet: ad spend needs Meta ad accounts, website analytics a tracked website. Check with `get_connector_status`.
+- Every answer has a `page` link to the same report in the app; share it when the member wants the chart.

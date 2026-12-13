@@ -1,0 +1,14 @@
+{
+  "name": "enum-one-skills",
+  "owner": {
+    "name": "Enum Digital"
+  },
+  "plugins": [
+    {
+      "name": "enum-one",
+      "source": "./",
+      "description": "Use ENUM One, the Customer & Revenue Operating System by Enum Digital, from Claude: CRM, deal pipelines, inbox, reports and setup, through its MCP server, with a skill for each area.",
+      "version": "0.1.0"
+    }
+  ]
+}
