@@ -53,7 +53,7 @@ Secrets are write-only: you can save a password or token, but no tool ever retur
 | `remove_org_logo` | Remove the light or dark mode logo (preview first). |
 | `list_audit_log` | Read security and settings changes, filtered by words, type, who and dates. |
 | `get_my_preferences` | Read the member's name, theme, density, timezone, Home widgets and sidebar counts. |
-| `set_my_appearance` / `set_my_profile` | Change theme and density, or name and timezone. |
+| `set_my_appearance` / `set_my_profile` | Change theme, density and how the deal board shows stage win probability (`board_probability`: both, percent, bar, none), or name and timezone. |
 | `set_home_widgets` / `set_sidebar_counts` | Hide or reorder Home widgets, and choose which sidebar modules show counts. |
 
 Passwords and access tokens are never taken over chat: the member enters them in ENUM One (give the page link). Connecting, syncing, disconnecting or deleting a WhatsApp number is also done in ENUM One (Connectors → WhatsApp).

@@ -1,11 +1,11 @@
 ---
 name: enum-one-onboarding
-description: Use when setting up a new ENUM One organization, copying one organization's setup to another, or reshaping an org's pipelines, fields, reasons, sources, tags and roles in one go. Interview the owner, write a blueprint, show the plan, apply it. Load the enum-one skill first.
+description: Use when setting up a new ENUM One organization, copying one organization's setup to another, or reshaping an org's pipelines, fields, reasons, sources, tags, roles, option lists, automations, shared views and lifecycle rules in one go. Interview the owner, write a blueprint, show the plan, apply it. Load the enum-one skill first.
 ---
 
 # Setting up an organization from a blueprint
 
-A blueprint is an organization's setup as JSON: deal pipelines with their deal stages (kind, win probability, stalled days, lead status, icon) and where the contact lifecycle stages start, closed lost / disqualification / won reasons, custom fields, lead sources, tags and roles. It holds no records and no secrets. Every tool takes `org` (the slug from `list_orgs`).
+A blueprint is an organization's setup as JSON: deal pipelines with their deal stages (kind, win probability, stalled days, lead status, icon, the fields asked for when a deal arrives, the default closed reason) and where the contact lifecycle stages start, closed lost / disqualification / won reasons, custom fields, lead sources, tags, roles, the option lists it changed (lead statuses, temperatures, capture methods, platforms, touchpoint types, deal contact roles, industries), automations (Create a Deal for New Contacts, Track Engagement), shared saved views and lifecycle rules. It holds no records and no secrets. Every tool takes `org` (the slug from `list_orgs`).
 
 ## Tools
 
@@ -43,7 +43,10 @@ Applying needs **settings.manage** (an owner or admin), and **roles.manage** for
 - A field's type and a stage's kind never change; the plan reports a clash instead.
 - Lifecycle starts are stage names and go in order: Marketing Qualified, then Sales Qualified, then Customer.
 - The Owner role is never changed. Permissions not named for a role stay as they are.
-- Option lists, automations, saved views and stage prompts aren't part of a blueprint yet; set them with their own tools afterwards.
+- Custom fields are named `custom.{{Label}}` (in stage prompts and views), and a shared view's pipeline, stages, tags, reasons and sources are `{{pipeline:Name}}`, `{{stage:Pipeline::Stage}}`, `{{tag:Name}}`, `{{reason:kind::Name}}`, `{{source:Name}}`, so they find the same things in another org. Keep these forms when you edit a blueprint.
+- Option list entries: ENUM One's carry their `key` (never change it); the org's own have only a label. A list in the blueprint is the whole list, in order; lists left out stay as they are.
+- What names something an earlier step creates (a view on a new pipeline, a prompt on a new field) waits for a later round (`inALaterRound` in the plan); apply runs the rounds itself.
+- Shared views that filter on a person or a record can't be copied; `export_org_config` lists them under `notExported`. Personal views never travel.
 
 ## Pitfalls
 

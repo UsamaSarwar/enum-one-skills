@@ -1,6 +1,6 @@
 ---
 name: enum-one-insights
-description: Use when answering questions about an ENUM One organization's numbers through its MCP server - pipeline, forecast, win/loss, team activity, speed to lead, first vs last touch attribution, Meta ad performance and website analytics. Load the enum-one skill first.
+description: Use when answering questions about an ENUM One organization's numbers through its MCP server - pipeline, forecast, win/loss, team activity, speed to lead, first vs last touch attribution, Google Ads and Meta ad performance and breakdowns, campaigns and website analytics with breakdowns. Load the enum-one skill first.
 ---
 
 # ENUM One: reports and analytics
@@ -15,10 +15,30 @@ Every report tool is read only, except the custom report tools that save reports
 | `report_activity` | Calls, meetings, emails, notes and tasks per member |
 | `report_speed_to_lead` | How fast inbound leads got a first outbound touch, by source, owner or campaign |
 | `report_attribution` | Leads, deals and closed won by Original Source (first touch) vs Latest Source (last touch) |
-| `report_ad_performance` | Meta spend per campaign vs leads, sales qualified, won, cost per lead and ROAS |
+| `report_ad_performance` | Google Ads and Meta spend per campaign (`platform` google or meta): impressions, clicks, CTR, CPC, conversions, cost per conversion, conversion rate and value, Meta apps (Facebook, Instagram), then leads, sales qualified, won, cost per lead and ROAS |
+| `report_ad_breakdown` | What Google Ads and Meta reported, summed by `day`, `week`, `month`, `platform`, `campaign`, `ad_set` or `ad`; narrow it with `platform` and lists of `campaign_ids`, `ad_set_ids`, `ad_ids` |
 | `report_web_overview` | Website visitors, visits, conversions, outcomes and a daily series |
-| `report_web_breakdown` | Website traffic by channel, source, campaign, landing page, country, device or outcome |
+| `report_web_breakdown` | Website traffic by `by`: channel, source, campaign, landing page, country, device, outcome, ad platform, ad campaign, ad group or ad, with the contacts behind each row; `where` filters on any other dimensions at once |
+| `report_campaigns` / `report_campaign_detail` | Every campaign across Google Ads, Meta, UTM-tagged visits and WhatsApp with leads, deals and won revenue; one campaign's contacts and its visits by keyword, ad group, landing page… (enum-one-visitor skill) |
 | `get_home_summary` | The Home dashboard: open deals in the usual pipeline, 90-day win rate, open tasks, 30-day activity and website visitors (`scope`: `me` or `everyone`) |
+
+## Answering questions
+
+Pick the tool from the question, call it, then answer in a sentence or two with the numbers and the `page` link. Break a question into calls when it spans tools, and combine filters in one call rather than filtering the answer yourself.
+
+| Question | Call |
+|---|---|
+| "How much did we spend on ads last month, and what did it bring?" | `report_ad_performance` `range: last_month` (spend, leads, Sales Qualified, won, ROAS) |
+| "Which Meta ad sets get the cheapest conversions?" | `report_ad_breakdown` `by: ad_set`, `platform: meta`; sort by `costPerConversion` |
+| "How is spend trending week by week on Google?" | `report_ad_breakdown` `by: week`, `platform: google`, `range: d90` |
+| "Which ads ran in these two campaigns, and how did each do?" | `report_ad_breakdown` `by: ad`, `campaign_ids: [..., ...]` (ids from `by: campaign`) |
+| "Which campaign brought the most Sales Qualified leads?" | `report_campaigns` (sorted by leads; read `qualified`) |
+| "Which keywords of this campaign convert?" | `report_campaign_detail` `by: keyword` |
+| "Which landing pages do paid visitors from the UAE and Saudi Arabia convert on?" | `report_web_breakdown` `by: landing_page`, `where: {"channel": ["paid_search", "paid_social"], "country": ["AE", "SA"]}` |
+| "Google or Meta: which sends more visits that become contacts?" | `report_web_breakdown` `by: ad_platform` (`contacts` per row) |
+| "Who on the team is slowest to reach new leads?" | `report_speed_to_lead` `by: owner` |
+
+Filters combine: on `report_web_breakdown`, values inside one `where` key are any-of and keys are all-of, and `url_params` adds landing URL conditions. Use the values the tool returns as row keys (countries are two-letter codes, channels like `paid_search`).
 
 ## Custom reports (My Reports)
 

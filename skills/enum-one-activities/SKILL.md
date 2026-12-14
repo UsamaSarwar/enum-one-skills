@@ -49,6 +49,7 @@ Find record ids with `search_records` (enum-one-crm). Records are passed as `{"t
 - **Call outcomes** change the number called: connected marks it valid, wrong_number marks it wrong. Ask before logging a wrong number.
 - **Emails** show in timelines but can't be created, edited or deleted here.
 - **Deleting** an activity can't be undone: call `delete_activity` without `confirm`, show the preview, and confirm only after a clear yes.
+- **Comments** in the app are the record's notes (the Comments panel lists notes and adds new ones, like Attio's comments). Use `create_note` and `list_activities` for them.
 - Touchpoints can't be deleted. Log one only when the member says it happened.
 
 ## Example requests

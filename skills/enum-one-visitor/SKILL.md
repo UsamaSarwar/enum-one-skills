@@ -11,7 +11,7 @@ ENUM One Visitor records what people do on the organization's tracked websites. 
 
 | Tool | Use it to |
 |---|---|
-| `list_visitors` | Visitors seen in a date range, most recent first: identity when known, linked contact, first source and channel, location, device, visits, latest visit and its outcome. 50 per page. |
+| `list_visitors` | Visitors seen in a date range, most recent first: identity when known, linked contact (with lifecycle stage and latest deal; `who: "linked"` lists only those); filter by `platform` (google, meta, linkedin…), `campaign`, `ad_group` and `ad`, first source and channel, location, device, visits, latest visit and its outcome. 50 per page. |
 | `get_visitor` | One visitor's journey: every visit (source, campaign, click ids, landing page, engaged time, outcome, URL parameters, sections seen) and its events. |
 | `link_visitor` | Link a visitor to an existing contact (`contact_id`), or create a contact from what they shared (`create_contact: true`). |
 | `unlink_visitor` | Remove a wrong visitor ↔ contact link. |
@@ -28,7 +28,7 @@ ENUM One Visitor records what people do on the organization's tracked websites. 
 - **Website:** `website_id` from `list_websites`; all websites when left out.
 - **Internal traffic** (offices, homes, excluded browsers): left out by default; `internal: "include"` or `"only"`.
 - **URL parameters:** `url_params` like `[["gad_source", "is", "1"]]` (operators `is`, `is_not`, `contains`, `set`); all conditions match on the same visit.
-- `list_visitors` also takes `who` (identified, anonymous), `channel`, `outcome` (converted, form_started, clicked, engaged, bounced), `country`, `device`, `landing`, `campaign` and `query`.
+- `list_visitors` also takes `who` (identified, anonymous), `channel`, `outcome` (converted, form_started, clicked, engaged, bounced), `country`, `device`, `landing`, `campaign` and `query`. `channel`, `outcome`, `country`, `device`, `landing` and `campaign` take one value or a list (a visitor matching any of them counts), like the page's multi-select filters.
 
 ## Workflows
 
