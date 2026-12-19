@@ -98,6 +98,37 @@ PAGES = {
   "code-of-conduct": ("heart-handshake", "Code of conduct", "How we work together in issues, pull requests and discussions."),
   "security": ("shield-check", "Security", "How to report a vulnerability privately, and what's in scope."),
 }
+def social():
+  # GitHub's social preview and the site's og:image (1280 × 640); rendered to social-preview.png by scripts/social-preview.mjs.
+  t, w, h = T["dark"], 1280, 640
+  cx, cy = 1000, 300
+  sats = [(845, 170, "server", "MCP servers"), (1155, 170, "sparkles", "Skills"), (845, 430, "puzzle", "Plugins"), (1155, 430, "bot", "Agents")]
+  lines = "".join(f'<path d="M{cx} {cy} C {cx} {sy}, {cx} {sy}, {sx + (44 if sx < cx else -44)} {sy}" fill="none" stroke="url(#accent)" stroke-opacity=".7" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/>' for sx, sy, *_ in sats)
+  tiles = "".join(glass_tile(t, sx, sy, 88, n, l) for sx, sy, n, l in sats)
+  return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="MCP Marketplace by Usama Sarwar">
+{defs(t, w, h).replace(f'<rect width="{w}" height="{h}" rx="20"/>', f'<rect width="{w}" height="{h}"/>')}
+<g clip-path="url(#frame)">
+  <rect width="{w}" height="{h}" fill="{t['bg']}"/>
+  <ellipse cx="1040" cy="140" rx="560" ry="380" fill="url(#glow1)"/>
+  <ellipse cx="80" cy="660" rx="520" ry="300" fill="url(#glow2)"/>
+  <rect width="{w}" height="{h}" fill="url(#dots)" mask="url(#dotmask)"/>
+</g>
+<rect x="80" y="132" width="340" height="38" rx="19" fill="{A2}" fill-opacity=".14" stroke="{A2}" stroke-opacity=".4"/>
+<text x="250" y="157" text-anchor="middle" font-family="{FONT}" font-size="15" font-weight="700" letter-spacing="1.8" fill="{t['eyebrow']}">MCP SERVERS · PLUGINS · SKILLS</text>
+<text x="76" y="268" font-family="{FONT}" font-size="92" font-weight="800" letter-spacing="-3" fill="{t['fg']}">MCP</text>
+<text x="76" y="364" font-family="{FONT}" font-size="92" font-weight="800" letter-spacing="-3" fill="{t['fg']}">Marketplace</text>
+<text x="80" y="420" font-family="{FONT}" font-size="32" font-weight="600" fill="url(#accent)">by Usama Sarwar</text>
+<text x="80" y="478" font-family="{FONT}" font-size="22" fill="{t['muted']}">Plugins and agent skills for any AI app:</text>
+<text x="80" y="510" font-family="{FONT}" font-size="22" fill="{t['muted']}">Claude, ChatGPT, Cursor and more.</text>
+{icon("globe", 80, 552, 22, A2, 2)}
+<text x="112" y="570" font-family="{FONT}" font-size="20" font-weight="600" fill="{t['fg']}">mcp.usama.dev</text>
+{lines}
+{tiles}
+{hero_tile(cx-66, cy-66, 132, "plug")}
+</svg>
+'''
+
+open(f"{OUT}/social-preview.svg", "w").write(social())
 for mode in T:
   open(f"{OUT}/banner-{mode}.svg", "w").write(banner(mode))
   for slug, (n, ti, su) in PAGES.items():

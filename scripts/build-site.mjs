@@ -75,6 +75,12 @@ const html = `<!doctype html>
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE}/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="${SITE}/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="MCP Marketplace by Usama Sarwar: plugins and agent skills for any AI app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}/social-preview.png">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
@@ -237,4 +243,5 @@ writeFileSync(path.join(out, "index.html"), html);
 writeFileSync(path.join(out, "favicon.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#606EF5"/><stop offset="1" stop-color="#8A60F0"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#a)"/><g transform="translate(6 6) scale(.8333)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${icons.plug}</g></svg>\n`);
 cpSync(path.join(root, ".claude-plugin"), path.join(out, ".claude-plugin"), { recursive: true });
 writeFileSync(path.join(out, ".nojekyll"), "");
+cpSync(path.join(root, ".github/assets/social-preview.png"), path.join(out, "social-preview.png"));
 console.log(`Built _site/ with ${plugins.length} plugin(s).`);
