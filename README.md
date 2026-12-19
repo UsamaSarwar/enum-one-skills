@@ -102,7 +102,7 @@ MCP Marketplace is an independent project by **Usama Sarwar**.
 
 <p>
   <a href="mailto:contact@usama.dev"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/email-dark.svg"><img src=".github/assets/buttons/email-light.svg" height="34" alt="Email contact@usama.dev"></picture></a>
-  <a href="https://wa.me/UsamaSarwar"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/whatsapp-dark.svg"><img src=".github/assets/buttons/whatsapp-light.svg" height="34" alt="WhatsApp @UsamaSarwar"></picture></a>
+  <a href="https://wa.me/923100007773"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/whatsapp-dark.svg"><img src=".github/assets/buttons/whatsapp-light.svg" height="34" alt="WhatsApp @UsamaSarwar"></picture></a>
   <a href="https://www.usama.dev"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/usama-dev-dark.svg"><img src=".github/assets/buttons/usama-dev-light.svg" height="34" alt="Website www.usama.dev"></picture></a>
   <a href="https://github.com/UsamaSarwar"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/github-dark.svg"><img src=".github/assets/buttons/github-light.svg" height="34" alt="GitHub @UsamaSarwar"></picture></a>
 </p>

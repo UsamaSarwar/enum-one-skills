@@ -210,7 +210,7 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:14px;paddi
     <nav aria-label="Contact">
       <h3>Contact</h3>
       <a href="mailto:contact@usama.dev">${icon("mail")}contact@usama.dev</a>
-      <a href="https://wa.me/UsamaSarwar">${icon("message-circle")}WhatsApp @UsamaSarwar</a>
+      <a href="https://wa.me/923100007773">${icon("message-circle")}WhatsApp @UsamaSarwar</a>
       <a href="https://www.usama.dev">${icon("globe")}www.usama.dev</a>
       <a href="https://github.com/UsamaSarwar">${icon("git-branch")}@UsamaSarwar</a>
     </nav>
