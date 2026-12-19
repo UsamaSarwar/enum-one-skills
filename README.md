@@ -134,12 +134,12 @@ npx skills add https://github.com/UsamaSarwar/mcp/tree/main/<plugin>
 
 MCP Marketplace is an independent project by **Usama Sarwar**.
 
-| | |
-|---|---|
-| Email | [contact@usama.dev](mailto:contact@usama.dev) |
-| WhatsApp | @UsamaSarwar |
-| Website | [www.usama.dev](https://www.usama.dev) |
-| GitHub | [@UsamaSarwar](https://github.com/UsamaSarwar) |
+<p>
+  <a href="mailto:contact@usama.dev"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/email-dark.svg"><img src=".github/assets/buttons/email-light.svg" height="40" alt="Email contact@usama.dev"></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/whatsapp-dark.svg"><img src=".github/assets/buttons/whatsapp-light.svg" height="40" alt="WhatsApp @UsamaSarwar"></picture>
+  <a href="https://www.usama.dev"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/usama-dev-dark.svg"><img src=".github/assets/buttons/usama-dev-light.svg" height="40" alt="Website www.usama.dev"></picture></a>
+  <a href="https://github.com/UsamaSarwar"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/github-dark.svg"><img src=".github/assets/buttons/github-light.svg" height="40" alt="GitHub @UsamaSarwar"></picture></a>
+</p>
 
 For a problem with a plugin, please [open an issue](https://github.com/UsamaSarwar/mcp/issues/new/choose) so others can find the answer too. Security problems go through [SECURITY.md](SECURITY.md).
 

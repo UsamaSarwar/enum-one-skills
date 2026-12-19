@@ -156,6 +156,10 @@ BUTTONS = {
   "contact": ("mail", "Contact", False),
   "folder": ("folder-tree", "Folder", False),
   "docs": ("book-open", "Docs", False),
+  "email": ("mail", "contact@usama.dev", True),
+  "whatsapp": ("message-circle", "WhatsApp @UsamaSarwar", False),
+  "usama-dev": ("globe", "www.usama.dev", False),
+  "github": ("git-branch", "GitHub @UsamaSarwar", False),
 }
 CARDS = {
   "contributing": ("git-pull-request", "Contributing", ["Report a bug, suggest a skill", "or add a new plugin."]),
