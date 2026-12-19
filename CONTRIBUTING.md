@@ -5,18 +5,18 @@
 
 Thanks for helping. This repo holds MCP servers, plugins and agent skills that work with any AI app, one folder per tool.
 
-<table>
-  <tr>
-    <td align="center" width="25%"><a href="#report-a-bug-or-ask-for-something"><img src=".github/assets/icons/map.svg" width="22" height="22" alt=""><br><b>Report or suggest</b></a></td>
-    <td align="center" width="25%"><a href="#pull-requests"><img src=".github/assets/icons/git-pull-request.svg" width="22" height="22" alt=""><br><b>Pull requests</b></a></td>
-    <td align="center" width="25%"><a href="#writing-skills"><img src=".github/assets/icons/sparkles.svg" width="22" height="22" alt=""><br><b>Writing skills</b></a></td>
-    <td align="center" width="25%"><a href="#adding-a-plugin"><img src=".github/assets/icons/blocks.svg" width="22" height="22" alt=""><br><b>Adding a plugin</b></a></td>
-  </tr>
-</table>
+<p>
+  <a href="#report-a-bug-or-ask-for-something"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/report-dark.svg"><img src=".github/assets/buttons/report-light.svg" height="40" alt="Report or suggest"></picture></a>
+  <a href="#pull-requests"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/pull-requests-dark.svg"><img src=".github/assets/buttons/pull-requests-light.svg" height="40" alt="Pull requests"></picture></a>
+  <a href="#writing-skills"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/writing-skills-dark.svg"><img src=".github/assets/buttons/writing-skills-light.svg" height="40" alt="Writing skills"></picture></a>
+  <a href="#adding-a-plugin"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/adding-a-plugin-dark.svg"><img src=".github/assets/buttons/adding-a-plugin-light.svg" height="40" alt="Adding a plugin"></picture></a>
+</p>
 
 <h2 id="report-a-bug-or-ask-for-something"><img src=".github/assets/icons/map.svg" width="22" height="22" alt=""> Report a bug or ask for something</h2>
 
 Open an issue with the **Bug report** or **Feature request** form and pick the plugin it's about. For a problem in the tool itself rather than its plugin (for example the ENUM One app), use that tool's own support or docs.
+
+<a href="https://github.com/UsamaSarwar/mcp/issues/new/choose"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/new-issue-dark.svg"><img src=".github/assets/buttons/new-issue-light.svg" height="40" alt="Open an issue"></picture></a>
 
 > [!CAUTION]
 > Never paste API keys, MCP keys, tokens or customer data into an issue. Report security problems privately, as [SECURITY.md](SECURITY.md) explains.

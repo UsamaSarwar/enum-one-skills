@@ -8,7 +8,14 @@
 > [!IMPORTANT]
 > Please don't open a public issue for a security problem.
 
-Report it privately on GitHub: **[Security → Report a vulnerability](https://github.com/UsamaSarwar/mcp/security/advisories/new)**, or email **[contact@usama.dev](mailto:contact@usama.dev)**. Include:
+Report it privately on GitHub, or by email:
+
+<p>
+  <a href="https://github.com/UsamaSarwar/mcp/security/advisories/new"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/report-vulnerability-dark.svg"><img src=".github/assets/buttons/report-vulnerability-light.svg" height="40" alt="Report a vulnerability"></picture></a>
+  <a href="mailto:contact@usama.dev"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/email-dark.svg"><img src=".github/assets/buttons/email-light.svg" height="40" alt="Email contact@usama.dev"></picture></a>
+</p>
+
+Include:
 
 - the plugin's folder,
 - what you found and how to reproduce it,
