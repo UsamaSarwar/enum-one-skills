@@ -33,6 +33,11 @@ if (market) {
     if (manifest && manifest.name !== entry.name) fail(`${dir}/.claude-plugin/plugin.json`, `name "${manifest.name}" doesn't match the marketplace entry "${entry.name}"`);
     if (manifest && entry.version && manifest.version !== entry.version) fail(`${dir}/.claude-plugin/plugin.json`, `version ${manifest.version} doesn't match the marketplace entry ${entry.version}`);
     if (existsSync(path.join(root, dir, ".mcp.json"))) json(`${dir}/.mcp.json`);
+    if (existsSync(path.join(root, dir, "package.json"))) {
+      const pkg = json(`${dir}/package.json`);
+      if (pkg && pkg.version !== entry.version) fail(`${dir}/package.json`, `version ${pkg.version} doesn't match the marketplace entry ${entry.version}`);
+      if (pkg?.private) fail(`${dir}/package.json`, "is private, so it can't be published to npm");
+    }
     if (!existsSync(path.join(root, dir, "README.md"))) fail(dir, "README.md is missing");
     const logo = ["svg", "png"].map((x) => `${dir}/assets/logo.${x}`).find((p) => existsSync(path.join(root, p)));
     if (!logo) fail(dir, "assets/logo.svg (or .png) is missing");
