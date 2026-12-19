@@ -20,7 +20,7 @@ Every member of an organization has one **role**. A role is a set of permissions
 
 | Tool | What it does |
 |---|---|
-| `list_members` | Members with user id, email, role and status (active or deactivated) |
+| `list_members` | Members with user id, email, role and status (active or deactivated); search by name or email with `query`, narrow by `status` or `role` |
 | `list_invitations` | Open invitations with id, email, role and expiry |
 | `invite_member` | Invites an email with a role (default Member); returns the invite link |
 | `resend_invitation` | New link and 7-day expiry; the old link stops working |

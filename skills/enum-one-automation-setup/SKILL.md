@@ -14,7 +14,7 @@ Any member can read these settings. Who can change what:
 | The member's own notifications, digest and message sound | Any member, for themselves |
 | Personal email templates | Any member |
 | Shared email templates | `settings.manage` |
-| Email server (Settings → Email) | Read only here; members change it in the app |
+| Email server (Settings → Email) | `set_notification_email_server` (with its password, preview first) |
 
 ## Create a Deal for New Contacts
 
@@ -28,6 +28,8 @@ While it's on, every new contact of the chosen kinds gets a deal: named after th
 | `get_automations` | Both automations, the pipelines with their open stages, the origins and capture methods to choose from |
 | `set_deal_for_new_contact` | Changes it; pass only what changes |
 | `set_engagement_tracking` | Tracked links on or off, email opens on or off (opens need links) |
+| `set_campaign_field_rules` | Fill Fields from Campaigns: rules "when the campaign or ad set contains these words, set this dropdown or multiple choice deal field to this option" (`sources`: `campaign`, `latest_campaign`, `custom.<text field>`; `rules` replaces the list) |
+| `apply_campaign_field_rules` | Applies those rules to existing deals (preview count first, then `confirm: true`) |
 
 Call `get_automations` first and use the ids it returns. A stage must be an **open** stage of the pipeline.
 

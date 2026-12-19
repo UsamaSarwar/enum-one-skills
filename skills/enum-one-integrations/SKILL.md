@@ -35,10 +35,10 @@ ENUM One posts JSON to an https URL when records change: `contact.created`, `dea
 
 After creating a webhook, send a test and read the delivery's `responseStatus`. Subscribe only to the events the receiver uses. The signing secret follows the same rule as API keys: shown once, never repeated.
 
-## Connectors that need the app
+## Connectors
 
 `get_connector_status` shows WhatsApp numbers, email mailboxes, the member's calendars, Meta Lead Ads (Pages, Conversions API, ad accounts) and websites: whether the plan includes them, what's connected and its health.
 
-These can't be connected over MCP: a WhatsApp number needs a QR scan on the phone, calendars and Meta need a Google, Microsoft or Facebook sign-in, and mailboxes need their passwords typed in the app. Send the member the `page` link of that connector and tell them what to do there. For problems (a disconnected number, a mailbox with `status: "error"`, an expired Facebook sign-in), point them to the same page.
+Every connector is connected over MCP (enum-one-configuration has the steps): `connect_whatsapp_number` (a pairing code for the phone, or the Cloud API), `connect_mailbox` (with its password, tested first), and `get_connect_link` for those that need a sign-in at Google, Microsoft or Facebook (calendars, Lead Ads, Messenger, Instagram, Google Ads): the member opens that link where they're signed in to ENUM One and approves access. For problems (a disconnected number, a mailbox with `status: "error"`, an expired Facebook sign-in), reconnect the same way.
 
 Websites are managed over MCP: see the enum-one-website-tracking skill.

@@ -11,8 +11,8 @@ Activities are notes, tasks, calls, meetings and emails, linked to contacts, com
 
 | Tool | Use it to |
 |---|---|
-| `list_activities` | Read a record's timeline, newest first, 20 at a time (`next` → `before` for older). `kind` narrows it: note, task, call, meeting, email, or changes. |
-| `list_tasks` | A member's tasks (`me` by default, a name, or `everyone`), open or completed (last 30 days), by due: overdue, today, next_7_days, no_date. |
+| `list_activities` | Read a record's timeline, newest first, 20 at a time (`next` → `before` for older). `kind` narrows it: note, task, call, meeting, email, whatsapp, or changes; `search` keeps items whose text contains a word ("proposal", "pricing"). |
+| `list_tasks` | A member's tasks (`me` by default, a name, `unassigned` or `everyone`), open or completed (last 30 days), like the Tasks page: `search` (title, note or linked record name), `due` (overdue, today, next_7_days, no_date), `priority`, `related_to` (contact, company, deal, none) and `sort` (due, priority, created, title). |
 | `create_note` | Add a note to one or more records. |
 | `create_task` | Create a task with a due time, assignee, priority, reminder and linked records. |
 | `log_call` / `log_meeting` | Log a call or meeting with when, how long, outcome and notes. |
@@ -47,7 +47,8 @@ Find record ids with `search_records` (enum-one-crm). Records are passed as `{"t
 - **Notes** are plain text with `**bold**`, `*italic*`, `- ` list lines and links. Mention a member with `@[Name](member id)` (ids from `describe_record_fields` → owner options); they get notified.
 - **Tasks** are assigned to the member by default. A reminder needs a due time. The assignee is notified.
 - **Call outcomes** change the number called: connected marks it valid, wrong_number marks it wrong. Ask before logging a wrong number.
-- **Emails** show in timelines but can't be created, edited or deleted here.
+- **Emails** show in timelines but can't be created, edited or deleted here. Emails sent from a record are linked to the contacts they reach, their companies and their open deals. Inbox conversations show too (`kind: "inbox_email"`, with `direction` and a `url` to the Inbox): a contact's own, a company's contacts', a deal's contacts' until it closed, only from mailboxes the member can read.
+- **WhatsApp** chats with the same people show as one item per chat and day (`kind: "whatsapp_day"`: message counts, the latest message and a `url` to the chat), a deal's until it closed, only for members with WhatsApp access. Chats and email threads attach to a contact by number or email by themselves, also when the contact is added later.
 - **Deleting** an activity can't be undone: call `delete_activity` without `confirm`, show the preview, and confirm only after a clear yes.
 - **Comments** in the app are the record's notes (the Comments panel lists notes and adds new ones, like Attio's comments). Use `create_note` and `list_activities` for them.
 - Touchpoints can't be deleted. Log one only when the member says it happened.
@@ -57,4 +58,6 @@ Find record ids with `search_records` (enum-one-crm). Records are passed as `{"t
 - "Log that I called Sara, she wants a proposal by Friday." → `log_call` (outcome connected) + `create_task` "Send proposal", due Friday 09:00, linked to her deal.
 - "What happened with the Al Waha deal last week?" → `search_records`, `list_activities` on the deal.
 - "Push all my overdue tasks to Monday." → `list_tasks` `due: "overdue"`, `reschedule_tasks` with their ids and Monday's date.
+- "What high-priority tasks do I have on deals?" → `list_tasks` `priority: ["high"]`, `related_to: ["deal"]`.
+- "Any tasks about Al Noor?" → `list_tasks` `search: "Al Noor"`.
 - "Add a note on Omar's contact: met at GITEX, interested in WhatsApp automation." → `create_note`.

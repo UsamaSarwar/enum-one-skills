@@ -19,6 +19,7 @@ You work with three record types: **contact**, **company** and **deal**. You act
 | `create_record` | Create a contact, company or deal. Checks contacts and companies for duplicates first. |
 | `update_record` | Set one or more properties. `null` clears a value. |
 | `reassign_owner` | Give up to 50 records to another member. |
+| `set_co_owners` | Share records with co-owners (`co_owners` replaces, `add`/`remove` change; up to 10 per record). Roles scoped to their own records cover records they co-own, and the `owner` filter matches co-owners. |
 | `set_record_tags` | Add or remove tags. |
 | `link_records` / `unlink_records` | Contact ↔ company (with `primary`), deal ↔ contact, deal ↔ company. |
 | `move_deal` | Move a deal to another deal stage or pipeline, with a reason for closed lost or disqualified. |
@@ -70,12 +71,14 @@ Every answer carries `url` links into the app. Give them to the member so they c
 - "Mark the Al Waha renewal as lost, they went with a competitor." → `search_records`, `list_deal_stages`, `move_deal` with the Lost stage and the matching reason.
 - "Tag all contacts from the Dubai expo as Expo 2026." → `bulk_tag_records` type `contact` with `match` (a query, tag or saved view), preview, then `confirm: true`.
 - "Give Omar's deals to Priya." → `list_records` type `deal`, `owner: "Omar"`, then `reassign_owner` with the ids and `owner: "Priya"`.
+- "Let Sara work the Al Waha deal with Omar." → `search_records` "Al Waha", then `set_co_owners` type `deal` with the id and `add: ["Sara"]`.
 
 ## Deal extras
 
 | Tool | Use it to |
 |---|---|
 | `set_won_reason` | Say why a closed won deal was won (from `wonReasons` in `list_deal_stages`), or clear it with `null`. Only won deals take one. |
+| `create_proposal_link` / `list_proposal_links` | Make a tracked link to a proposal for one of a deal's contacts; each open logs Proposal Viewed and tells the member. List a deal's links with their views. |
 | `follow_deal` / `unfollow_deal` / `list_deal_followers` | Follow a deal (the member, or a teammate by name) to get its stage changes, wins, losses and repeat enquiries. |
 | `set_deal_contact_roles` | A linked contact's roles on a deal (Buyer, Decision Maker, Champion…). Replaces the list; `[]` clears. Link the contact first. |
 | `get_deal_stage_history` | Every stage the deal has been in, who moved it and when. |

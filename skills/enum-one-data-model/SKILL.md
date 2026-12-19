@@ -12,7 +12,7 @@ ENUM One ships a full lead model: system fields, option lists and lead sources e
 Fields live on **contacts**, **companies** or **deals**. Each has:
 
 - a **key**, made from the label at creation (`Contract Renewal` → `contract_renewal`). Record values, filters, imports and the API use it. **The key and the type never change.** Pick the type with care; to change type, create a new field and archive the old one.
-- a **label**, optional description, **section** on the record page and **shown by default** (otherwise it sits under View All Values).
+- a **label**, optional description, **section** on the record page and **shown by default** (a default for lists and forms; on the record page every field with a value shows).
 - **options** for Dropdown (`select`) and Multiple Choice (`multi_select`).
 
 Types: `text`, `long_text`, `number`, `currency`, `date`, `select`, `multi_select`, `checkbox`, `url`, `email`, `email_list` (up to 20 email addresses, such as a contact's other addresses), `phone`, `user` (a member), `contact`, `company`, `deal` (a link to a record).
@@ -30,6 +30,15 @@ Fields are never deleted: `archive_custom_field` hides one and keeps the saved v
 | `update_custom_field` | Label, description, required, section, shown by default; `options` replaces the list, `addOptions` appends |
 | `archive_custom_field` / `restore_custom_field` | Archive (preview, then `confirm: true`) or restore |
 | `reorder_custom_fields` | Puts the fields you list first, in that order |
+
+### About panel layout
+
+On a record page's About panel every field with a value shows; empty fields fold under **Empty Fields**, and sections with nothing under **Empty Sections**. A **pinned** field shows even when empty. Pins and the order of fields and sections are one layout per org and object, the same for every member.
+
+| Tool | What it does |
+|---|---|
+| `get_panel_layout` | Sections and fields in order, with which are pinned (any member) |
+| `set_panel_layout` | `pin`/`unpin` keys, `field_order`, `section_order` (listed first, the rest keep their order) or `reset: true` (needs settings.manage) |
 
 Before adding a field, call `list_custom_fields` for that object: the field (or a system field doing the same job) may already exist.
 

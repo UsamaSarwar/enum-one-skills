@@ -30,7 +30,11 @@ Other things every member can do:
 - `list_notifications` shows the member's notifications (the bell) and `mark_notifications_read` marks them read.
 - `get_home_summary` gives the Home dashboard's numbers.
 - `create_organization` makes a new organization with the member as owner (`name`, `slug`; up to 10 per person). Use the returned `org` from then on. To set it up in one go, follow the `enum-one-onboarding` skill (blueprints).
+- `accept_invitation` joins an organization from an invite link sent to the member (preview first).
+- The member's own account: `get_my_account`, `change_my_email`, `change_my_password`, `set_my_photo`, `sign_out_devices`, MCP keys and AI apps (skill `enum-one-configuration`).
 - Moving data in from another CRM or a spreadsheet, or exporting a list: the `enum-one-data-migration` skill.
+
+Everything a member can do in ENUM One works here, connecting WhatsApp numbers and mailboxes, sending chat messages and files included. Sign-ins at Google, Microsoft and Facebook are links the member opens (`get_connect_link`).
 
 ## Rules for every change
 

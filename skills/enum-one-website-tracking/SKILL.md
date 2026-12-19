@@ -17,6 +17,7 @@ ENUM One Visitor tracks visits, traffic sources, ad clicks, calls, WhatsApp clic
 | `set_website_internal_addresses` | Replaces the internal IP list |
 | `label_internal_address` | Marks one address as internal with a label ("Office"), or removes it |
 | `pause_website` | Pause (preview, then `confirm: true`) or resume |
+| `delete_website` | Owners only: delete a website with its visitors, visits and events (preview with counts, then `confirm: true`); `trash_contacts: true` also moves the contacts it created to Trash |
 
 ## Connect a website
 
@@ -39,6 +40,11 @@ What the script records on its own (each can be switched off): `contact_clicks` 
 ## Internal traffic
 
 Visits from the team's own addresses are kept but flagged Internal, and reports leave them out by default. Ask the member for their office and home IP addresses; changing the list re-flags visits already recorded. `set_website_internal_addresses` replaces the whole list, so read it first.
+
+## Remove a website
+
+- `pause_website` stops recording and keeps everything; the member can turn it back on.
+- `delete_website` (owners only) removes the website for good with its visitors, visits, events and settings. Call it first without `confirm` for the counts, and ask the member whether the contacts the website created stay (default) or go to Trash (`trash_contacts: true`; restorable in the app). Touchpoints on contacts stay either way.
 
 ## Check the data
 

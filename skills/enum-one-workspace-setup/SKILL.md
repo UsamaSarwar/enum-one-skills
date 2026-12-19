@@ -25,7 +25,7 @@ Call `get_workspace_settings`. It returns the name, slug and URL, currency, time
 
 Ask before guessing the timezone or currency. A company's country is a hint, not an answer.
 
-Logos are uploaded in the app: Settings → General.
+Set the logo with `set_org_logo` (a link or base64 image).
 
 ## 3. Exchange rates
 
