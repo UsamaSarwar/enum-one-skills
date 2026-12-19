@@ -8,13 +8,13 @@
 > [!IMPORTANT]
 > Please don't open a public issue for a security problem.
 
-Report it privately on GitHub: **[Security → Report a vulnerability](https://github.com/UsamaSarwar/mcp/security/advisories/new)**. Include:
+Report it privately on GitHub: **[Security → Report a vulnerability](https://github.com/UsamaSarwar/mcp/security/advisories/new)**, or email **[contact@usama.dev](mailto:contact@usama.dev)**. Include:
 
 - the plugin's folder,
 - what you found and how to reproduce it,
 - what it could let someone do.
 
-Problems in a tool's own service, such as the ENUM One app or its MCP server at `one.enumdigital.com`, can go to the same place. They reach the same team.
+Problems in a tool's own service, such as the ENUM One app or its MCP server at `one.enumdigital.com`, can go to the same place and will be passed on to that tool's team.
 
 <h2 id="what-happens-next"><img src=".github/assets/icons/circle-check.svg" width="22" height="22" alt=""> What happens next</h2>
 

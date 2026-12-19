@@ -40,7 +40,7 @@ We want taking part to be free of harassment for everyone, whatever their age, b
 
 <h2 id="enforcement"><img src=".github/assets/icons/scale.svg" width="22" height="22" alt=""> Enforcement</h2>
 
-Report unacceptable behaviour to **development@enumdigital.com**. Every report is reviewed quickly and fairly, and kept confidential. Maintainers may remove comments, commits, code and issues that break this code, and respond in steps:
+Report unacceptable behaviour to **[contact@usama.dev](mailto:contact@usama.dev)**. Every report is reviewed quickly and fairly, and kept confidential. Maintainers may remove comments, commits, code and issues that break this code, and respond in steps:
 
 | Step | What happens |
 |---|---|

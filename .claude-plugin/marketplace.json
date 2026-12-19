@@ -1,7 +1,8 @@
 {
   "name": "usamasarwar-mcp",
   "owner": {
-    "name": "Usama Sarwar"
+    "name": "Usama Sarwar",
+    "email": "contact@usama.dev"
   },
   "metadata": {
     "description": "MCP Marketplace by Usama Sarwar: MCP servers, plugins and agent skills for any AI app: Claude, ChatGPT, Cursor and more. Each tool has one folder with its whole bundle."

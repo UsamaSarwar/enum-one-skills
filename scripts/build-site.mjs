@@ -176,7 +176,8 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:14px;paddi
 </main>
 
 <footer class="site-footer">
-  <span>Built and maintained by <a href="https://github.com/UsamaSarwar">Usama Sarwar</a>. MIT licensed. Each tool's name and logo belong to its owner.</span>
+  <span>Built and maintained by <a href="https://www.usama.dev">Usama Sarwar</a>. MIT licensed. Each tool's name and logo belong to its owner.</span>
+  <span><a href="mailto:contact@usama.dev">contact@usama.dev</a> · WhatsApp @UsamaSarwar · <a href="https://www.usama.dev">www.usama.dev</a></span>
   <span><a href="https://github.com/${REPO}/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/${REPO}/blob/main/SECURITY.md">Security</a></span>
 </footer>
 </div>

@@ -18,7 +18,8 @@
   <a href="#plugins"><b>Plugins</b></a> ·
   <a href="#whats-in-a-plugin"><b>What's in a plugin</b></a> ·
   <a href="#repository-layout"><b>Layout</b></a> ·
-  <a href="CONTRIBUTING.md"><b>Contributing</b></a>
+  <a href="CONTRIBUTING.md"><b>Contributing</b></a> ·
+  <a href="#contact"><b>Contact</b></a>
 </p>
 
 <br>
@@ -141,4 +142,19 @@ npx skills add https://github.com/UsamaSarwar/mcp/tree/main/<plugin>
 
 <br>
 
-<p align="center"><sub>Built and maintained by <a href="https://github.com/UsamaSarwar">Usama Sarwar</a></sub></p>
+<h2 id="contact"><img src=".github/assets/icons/users.svg" width="22" height="22" alt=""> Contact</h2>
+
+MCP Marketplace is an independent project by **Usama Sarwar**.
+
+| | |
+|---|---|
+| Email | [contact@usama.dev](mailto:contact@usama.dev) |
+| WhatsApp | @UsamaSarwar |
+| Website | [www.usama.dev](https://www.usama.dev) |
+| GitHub | [@UsamaSarwar](https://github.com/UsamaSarwar) |
+
+For a problem with a plugin, please [open an issue](https://github.com/UsamaSarwar/mcp/issues/new/choose) so others can find the answer too. Security problems go through [SECURITY.md](SECURITY.md).
+
+<br>
+
+<p align="center"><sub>Built and maintained by <a href="https://www.usama.dev">Usama Sarwar</a> · <a href="https://mcp.usama.dev">mcp.usama.dev</a></sub></p>
