@@ -43,7 +43,7 @@ npx skills add https://github.com/UsamaSarwar/mcp/tree/main/enum-one
 
 ## What's inside
 
-| | |
+| File | What it is |
 |---|---|
 | `.claude-plugin/plugin.json` | Plugin name, version and description |
 | `.mcp.json` | The ENUM One MCP server, signed in with OAuth |
@@ -61,7 +61,7 @@ npx skills add https://github.com/UsamaSarwar/mcp/tree/main/enum-one
 | `enum-one-billing` | Billing |
 | `enum-one-calendar` | Calendar |
 | `enum-one-configuration` | Configuration |
-| `enum-one-crm` | Crm |
+| `enum-one-crm` | CRM |
 | `enum-one-data-migration` | Data migration |
 | `enum-one-data-model` | Data model |
 | `enum-one-inbox` | Inbox |

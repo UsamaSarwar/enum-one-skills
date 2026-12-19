@@ -48,7 +48,7 @@ npx skills add https://github.com/UsamaSarwar/mcp/tree/main/<plugin>
       The Customer &amp; Revenue Operating System by Enum Digital, inside your AI agent: CRM, deal pipelines, inbox, reports and setup through its MCP server, with a skill for each area.
       <br><br>
       <img alt="MCP server" src="https://img.shields.io/badge/MCP-remote%20HTTP-8A60F0?style=flat-square">
-      <img alt="19 skills" src="https://img.shields.io/badge/skills-19-606EF5?style=flat-square">
+      <img alt="20 skills" src="https://img.shields.io/badge/skills-20-606EF5?style=flat-square">
       <img alt="OAuth sign-in" src="https://img.shields.io/badge/auth-OAuth-3f3f46?style=flat-square">
       <br><br>
       <code>/plugin install enum-one@usamasarwar-mcp</code>
