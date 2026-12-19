@@ -1,12 +1,13 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
-  <img alt="MCP Marketplace by Usama Sarwar: MCP servers, Claude Code plugins and agent skills" src=".github/assets/banner-light.svg" width="100%">
+  <img alt="MCP Marketplace by Usama Sarwar: MCP servers, plugins and agent skills for any AI app" src=".github/assets/banner-light.svg" width="100%">
 </picture>
 
 <p align="center">
   <a href=".claude-plugin/marketplace.json"><img alt="Plugins" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FUsamaSarwar%2Fmcp%2Fmain%2F.claude-plugin%2Fmarketplace.json&query=%24.plugins.length&label=plugins&color=8A60F0&style=flat-square"></a>
-  <img alt="Claude Code plugin marketplace" src="https://img.shields.io/badge/Claude%20Code-plugin%20marketplace-606EF5?style=flat-square">
-  <img alt="Model Context Protocol" src="https://img.shields.io/badge/MCP-servers-8A60F0?style=flat-square">
+  <img alt="Works with any MCP client" src="https://img.shields.io/badge/works%20with-any%20MCP%20client-606EF5?style=flat-square">
+  <img alt="Claude Code plugins" src="https://img.shields.io/badge/Claude%20Code-plugins-8A60F0?style=flat-square">
+  <img alt="Agent skills" src="https://img.shields.io/badge/agent-skills-8A60F0?style=flat-square">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-3f3f46?style=flat-square"></a>
   <a href="CONTRIBUTING.md"><img alt="Pull requests welcome" src="https://img.shields.io/badge/PRs-welcome-22c55e?style=flat-square"></a>
 </p>
@@ -23,16 +24,31 @@
 
 <h2 id="quick-start"><img src=".github/assets/icons/rocket.svg" width="22" height="22" alt=""> Quick start</h2>
 
-**Claude Code.** Add the marketplace once, then install the plugins you need:
+Every plugin works with any AI app that speaks the [Model Context Protocol](https://modelcontextprotocol.io). Pick the way that fits yours:
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <img src=".github/assets/icons/plug.svg" width="20" height="20" alt="">&nbsp; <b>Any MCP client</b><br>
+      <sub>Claude, ChatGPT, Cursor, VS Code and others. Add the plugin's server address (on its card below) as a custom connector, then sign in.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src=".github/assets/icons/terminal.svg" width="20" height="20" alt="">&nbsp; <b>Claude Code</b><br>
+      <sub>Add this marketplace once, then install the server and its skills together with <code>/plugin install</code>.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src=".github/assets/icons/sparkles.svg" width="20" height="20" alt="">&nbsp; <b>Any agent</b><br>
+      <sub>Codex, Gemini CLI, Cursor and more can add a plugin's skills with <code>npx skills</code>.</sub>
+    </td>
+  </tr>
+</table>
 
 ```
+# Claude Code
 /plugin marketplace add UsamaSarwar/mcp
 /plugin install <plugin>@usamasarwar-mcp
-```
 
-**Other agents** (Cursor, Codex, Gemini CLI and more) can install a plugin's skills alone:
-
-```
+# Skills for any agent
 npx skills add https://github.com/UsamaSarwar/mcp/tree/main/<plugin>
 ```
 
@@ -45,13 +61,14 @@ npx skills add https://github.com/UsamaSarwar/mcp/tree/main/<plugin>
     </td>
     <td>
       <h3><a href="enum-one/">ENUM One</a></h3>
-      The Customer &amp; Revenue Operating System by Enum Digital, inside your AI agent: CRM, deal pipelines, inbox, reports and setup through its MCP server, with a skill for each area.
+      The Customer &amp; Revenue Operating System by Enum Digital, inside any AI app or agent: CRM, deal pipelines, inbox, reports and setup through its MCP server, with a skill for each area.
       <br><br>
       <img alt="MCP server" src="https://img.shields.io/badge/MCP-remote%20HTTP-8A60F0?style=flat-square">
       <img alt="20 skills" src="https://img.shields.io/badge/skills-20-606EF5?style=flat-square">
       <img alt="OAuth sign-in" src="https://img.shields.io/badge/auth-OAuth-3f3f46?style=flat-square">
       <br><br>
-      <code>/plugin install enum-one@usamasarwar-mcp</code>
+      <b>Server</b>&nbsp; <code>https://one.enumdigital.com/api/mcp</code><br>
+      <b>Claude Code</b>&nbsp; <code>/plugin install enum-one@usamasarwar-mcp</code>
       <br><br>
       <a href="enum-one/">Folder</a> · <a href="https://one.enumdigital.com/docs/mcp">Docs</a>
     </td>
@@ -66,7 +83,7 @@ npx skills add https://github.com/UsamaSarwar/mcp/tree/main/<plugin>
   <tr>
     <td width="50%" valign="top">
       <img src=".github/assets/icons/server.svg" width="20" height="20" alt="">&nbsp; <b>MCP server</b><br>
-      <sub>A <code>.mcp.json</code> that connects the tool's MCP server, so its tools show up in your agent.</sub>
+      <sub>A remote MCP server any AI app can connect to, and a <code>.mcp.json</code> that wires it up in Claude Code.</sub>
     </td>
     <td width="50%" valign="top">
       <img src=".github/assets/icons/sparkles.svg" width="20" height="20" alt="">&nbsp; <b>Agent skills</b><br>
@@ -76,7 +93,7 @@ npx skills add https://github.com/UsamaSarwar/mcp/tree/main/<plugin>
   <tr>
     <td width="50%" valign="top">
       <img src=".github/assets/icons/terminal.svg" width="20" height="20" alt="">&nbsp; <b>One-line install</b><br>
-      <sub>A Claude Code plugin in this marketplace, and a skills folder any agent can add with <code>npx skills</code>.</sub>
+      <sub>A server address for any MCP client, a Claude Code plugin, and a skills folder any agent can add with <code>npx skills</code>.</sub>
     </td>
     <td width="50%" valign="top">
       <img src=".github/assets/icons/book-open.svg" width="20" height="20" alt="">&nbsp; <b>Logo and docs</b><br>

@@ -3,7 +3,7 @@
   <img alt="Contributing: report bugs, suggest skills, and add new tools to the marketplace" src=".github/assets/header-contributing-light.svg" width="100%">
 </picture>
 
-Thanks for helping. This repo is a Claude Code plugin marketplace: MCP servers, plugins and agent skills, one folder per tool.
+Thanks for helping. This repo holds MCP servers, plugins and agent skills that work with any AI app, one folder per tool.
 
 <table>
   <tr>
@@ -74,13 +74,16 @@ Open an issue with the **Bug report** or **Feature request** form and pick the p
        <h3><a href="<plugin>/"><Tool></a></h3>
        One sentence on what it lets an agent do.
        <br><br>
-       <code>/plugin install <plugin>@usamasarwar-mcp</code>
+       <b>Server</b>&nbsp; <code>https://…/mcp</code><br>
+       <b>Claude Code</b>&nbsp; <code>/plugin install <plugin>@usamasarwar-mcp</code>
        <br><br>
        <a href="<plugin>/">Folder</a> · <a href="https://…">Docs</a>
      </td>
    </tr>
    ```
 4. Add the plugin to the **Plugin** dropdown in [`.github/ISSUE_TEMPLATE/bug_report.yml`](.github/ISSUE_TEMPLATE/bug_report.yml) and [`feature_request.yml`](.github/ISSUE_TEMPLATE/feature_request.yml).
+
+Banners, page headers and section icons are built by `python3 .github/assets/generate.py`; edit that script rather than the SVGs.
 
 Use a logo only if you own it or its owner allows it, and don't change its colours or shape.
 

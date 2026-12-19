@@ -2,10 +2,10 @@
   <img src="assets/logo.svg" alt="ENUM One logo" width="96" height="96">
 </p>
 
-<h1 align="center">ENUM One for Claude</h1>
+<h1 align="center">ENUM One MCP</h1>
 
 <p align="center">
-  The Customer &amp; Revenue Operating System by Enum Digital, inside your AI agent.<br>
+  The Customer &amp; Revenue Operating System by Enum Digital, inside any AI app or agent.<br>
   CRM, deal pipelines, inbox, reports and setup through the ENUM One MCP server, with a skill for each area.
 </p>
 
@@ -18,28 +18,34 @@
 
 <p align="center">
   <a href="https://one.enumdigital.com/docs/mcp"><b>Docs</b></a> ·
-  <a href="#install"><b>Install</b></a> ·
+  <a href="#connect"><b>Connect</b></a> ·
   <a href="#skills"><b>Skills</b></a>
 </p>
 
-## Install
+## Connect
 
-**Claude Code**
+**Any MCP client.** Claude, ChatGPT, Cursor, VS Code and other apps that support remote MCP servers: add this server address and sign in to ENUM One when asked.
+
+```
+https://one.enumdigital.com/api/mcp
+```
+
+The skills below come with the server as prompts, so nothing else is needed. Steps for each app are in the [docs](https://one.enumdigital.com/docs/mcp).
+
+**Claude Code plugin.** The server and the skills in one install:
 
 ```
 /plugin marketplace add UsamaSarwar/mcp
 /plugin install enum-one@usamasarwar-mcp
 ```
 
-The plugin adds the ENUM One MCP server (`https://one.enumdigital.com/api/mcp`). Sign in when Claude Code asks.
-
-**Other agents** can install the skills alone:
+**Skills for any agent.** Install the skills on their own:
 
 ```
 npx skills add https://github.com/UsamaSarwar/mcp/tree/main/enum-one
 ```
 
-**Claude, ChatGPT and Cursor** don't need this folder: add the MCP server as a connector and the same skills come with it as prompts. Steps for each app are in the [docs](https://one.enumdigital.com/docs/mcp).
+**Scripts and CI.** Tools that can't sign in through a browser send a personal MCP key (Account → MCP Keys in ENUM One) as a bearer token.
 
 ## What's inside
 

@@ -1,0 +1,108 @@
+"""Builds the README banner, the page headers and the section icons in this folder.
+
+    python3 .github/assets/generate.py
+
+Every image comes in a dark and a light version; the Markdown picks one with
+<picture><source media="(prefers-color-scheme: dark)">. Icons are Lucide (ISC, see LUCIDE-LICENSE):
+to use another one, copy the inner SVG elements from https://lucide.dev into lucide-icons.json under its name.
+A new page header is one more line in PAGES.
+"""
+import json, os
+
+OUT = os.path.dirname(os.path.abspath(__file__))
+I = json.load(open(f"{OUT}/lucide-icons.json"))
+os.makedirs(f"{OUT}/icons", exist_ok=True)
+FONT = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+A1, A2 = "#606EF5", "#8A60F0"
+T = {
+  "dark":  dict(bg="#0b0b12", fg="#f5f5fa", muted="#a3a3b8", dot="#ffffff", dotop=.07, tile="#ffffff", tileop=.05, edge="#ffffff", edgeop=.14, glow=.42, eyebrow="#b8acff"),
+  "light": dict(bg="#fbfbfe", fg="#15151b", muted="#5c5c70", dot="#1b1b3a", dotop=.09, tile="#ffffff", tileop=.92, edge="#1b1b3a", edgeop=.10, glow=.20, eyebrow="#5b4fd8"),
+}
+
+def icon(name, x, y, size, color, sw=2):
+  s = size / 24
+  return f'<g transform="translate({x} {y}) scale({s})" fill="none" stroke="{color}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">{I[name]}</g>'
+
+def defs(t, w, h):
+  return f'''<defs>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{A1}"/><stop offset="1" stop-color="{A2}"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glow1"><stop offset="0" stop-color="{A2}" stop-opacity="{t['glow']}"/><stop offset="1" stop-color="{A2}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow2"><stop offset="0" stop-color="{A1}" stop-opacity="{t['glow']*.8}"/><stop offset="1" stop-color="{A1}" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="{t['dot']}" fill-opacity="{t['dotop']}"/></pattern>
+  <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".55" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+  <mask id="dotmask"><rect width="{w}" height="{h}" fill="url(#fade)"/></mask>
+  <clipPath id="frame"><rect width="{w}" height="{h}" rx="20"/></clipPath>
+  <filter id="lift" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#3a2a9e" flood-opacity=".35"/></filter>
+</defs>'''
+
+def backdrop(t, w, h, g1, g2):
+  return f'''<g clip-path="url(#frame)">
+  <rect width="{w}" height="{h}" fill="{t['bg']}"/>
+  <ellipse cx="{g1[0]}" cy="{g1[1]}" rx="{g1[2]}" ry="{g1[3]}" fill="url(#glow1)"/>
+  <ellipse cx="{g2[0]}" cy="{g2[1]}" rx="{g2[2]}" ry="{g2[3]}" fill="url(#glow2)"/>
+  <rect width="{w}" height="{h}" fill="url(#dots)" mask="url(#dotmask)"/>
+</g>
+<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="19.5" fill="none" stroke="{t['edge']}" stroke-opacity="{t['edgeop']}"/>'''
+
+def hero_tile(x, y, size, name):
+  r = size * .25
+  return f'''<g filter="url(#lift)"><rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{r}" fill="url(#accent)"/></g>
+<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{r}" fill="url(#sheen)"/>
+<rect x="{x+1.5}" y="{y+1.5}" width="{size-3}" height="{size-3}" rx="{r-1.5}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>
+{icon(name, x+size*.25, y+size*.25, size*.5, "#fff", 1.75)}'''
+
+def glass_tile(t, cx, cy, size, name, label):
+  x, y, r = cx-size/2, cy-size/2, size*.27
+  return f'''<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{r}" fill="{t['bg']}"/>
+<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{r}" fill="{t['tile']}" fill-opacity="{t['tileop']}" stroke="{t['edge']}" stroke-opacity="{t['edgeop']+.04}"/>
+{icon(name, cx-17, cy-17, 34, "url(#accent)" if False else A2, 1.75)}
+<text x="{cx}" y="{cy+size/2+24}" text-anchor="middle" font-family="{FONT}" font-size="13" font-weight="600" letter-spacing=".4" fill="{t['muted']}">{label}</text>'''
+
+def banner(mode):
+  t, w, h = T[mode], 1280, 400
+  cx, cy = 1010, 190
+  sats = [(860, 95, "server", "MCP servers"), (1160, 95, "sparkles", "Skills"), (860, 285, "puzzle", "Plugins"), (1160, 285, "bot", "Agents")]
+  lines = "".join(f'<path d="M{cx} {cy} C {cx} {sy}, {cx} {sy}, {sx + (38 if sx < cx else -38)} {sy}" fill="none" stroke="url(#accent)" stroke-opacity=".7" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/>' for sx, sy, *_ in sats)
+  tiles = "".join(glass_tile(t, sx, sy, 76, n, l) for sx, sy, n, l in sats)
+  pill_w = 300
+  return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="MCP Marketplace by Usama Sarwar">
+{defs(t, w, h)}
+{backdrop(t, w, h, (1040, 110, 460, 300), (120, 420, 420, 240))}
+<rect x="80" y="84" width="{pill_w}" height="32" rx="16" fill="{A2}" fill-opacity=".12" stroke="{A2}" stroke-opacity=".4"/>
+<text x="{80+pill_w/2}" y="105" text-anchor="middle" font-family="{FONT}" font-size="12.5" font-weight="700" letter-spacing="1.6" fill="{t['eyebrow']}">MCP SERVERS · PLUGINS · SKILLS</text>
+<text x="78" y="198" font-family="{FONT}" font-size="68" font-weight="800" letter-spacing="-2" fill="{t['fg']}">MCP Marketplace</text>
+<text x="80" y="244" font-family="{FONT}" font-size="26" font-weight="600" fill="url(#accent)">by Usama Sarwar</text>
+<text x="80" y="300" font-family="{FONT}" font-size="19" font-weight="400" fill="{t['muted']}">MCP servers, plugins and agent skills for any AI app.</text>
+<text x="80" y="330" font-family="{FONT}" font-size="19" font-weight="400" fill="{t['muted']}">Claude, ChatGPT, Cursor and more. One folder per tool.</text>
+{lines}
+{tiles}
+{hero_tile(cx-56, cy-56, 112, "plug")}
+</svg>
+'''
+
+def header(mode, name, title, sub):
+  t, w, h = T[mode], 1280, 220
+  return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">
+{defs(t, w, h)}
+{backdrop(t, w, h, (1120, 40, 420, 220), (60, 260, 300, 160))}
+<g opacity=".16">{icon(name, 1030, 30, 160, A2, 1.25)}</g>
+{hero_tile(72, 62, 96, name)}
+<text x="200" y="112" font-family="{FONT}" font-size="44" font-weight="800" letter-spacing="-1.2" fill="{t['fg']}">{title}</text>
+<text x="202" y="150" font-family="{FONT}" font-size="19" fill="{t['muted']}">{sub}</text>
+</svg>
+'''
+
+PAGES = {
+  "contributing": ("git-pull-request", "Contributing", "Report bugs, suggest skills, and add new tools to the marketplace."),
+  "code-of-conduct": ("heart-handshake", "Code of conduct", "How we work together in issues, pull requests and discussions."),
+  "security": ("shield-check", "Security", "How to report a vulnerability privately, and what's in scope."),
+}
+for mode in T:
+  open(f"{OUT}/banner-{mode}.svg", "w").write(banner(mode))
+  for slug, (n, ti, su) in PAGES.items():
+    open(f"{OUT}/header-{slug}-{mode}.svg", "w").write(header(mode, n, ti, su))
+# Section icons used in the Markdown, in the accent colour (readable on dark and light).
+for n in ["rocket", "blocks", "folder-tree", "git-pull-request", "shield-check", "scale", "heart-handshake", "map", "terminal", "package", "lock", "circle-check", "users", "book-open", "sparkles", "server", "plug"]:
+  open(f"{OUT}/icons/{n}.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{A2}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{I[n]}</svg>\n')
+print(f"Wrote the banner, {len(PAGES)} page headers and the icons to {OUT}")

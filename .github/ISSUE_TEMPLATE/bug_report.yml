@@ -19,10 +19,13 @@ body:
     attributes:
       label: Where you use it
       options:
-        - Claude Code
         - Claude (web or desktop)
+        - Claude Code
+        - ChatGPT
         - Cursor
-        - Other agent (say which below)
+        - VS Code
+        - Codex
+        - Other app or agent (say which below)
     validations:
       required: true
   - type: textarea

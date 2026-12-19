@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Marketplace and plugins
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Check plugins, logos, docs and secrets
+        run: node scripts/check.mjs
+
+      - name: Validate with Claude Code
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          claude plugin validate .
+          for dir in $(node -e 'for (const p of require("./.claude-plugin/marketplace.json").plugins) console.log(p.source)'); do
+            claude plugin validate "$dir"
+          done
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Images match generate.py
+        run: |
+          python3 .github/assets/generate.py
+          git diff --exit-code -- .github/assets || { echo "::error::Run python3 .github/assets/generate.py and commit the images."; exit 1; }
