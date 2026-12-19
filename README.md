@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="https://mcp.usama.dev"><b>Website</b></a> ·
   <a href="#quick-start"><b>Quick start</b></a> ·
   <a href="#plugins"><b>Plugins</b></a> ·
   <a href="#whats-in-a-plugin"><b>What's in a plugin</b></a> ·

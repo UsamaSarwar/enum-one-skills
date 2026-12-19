@@ -85,6 +85,8 @@ Open an issue with the **Bug report** or **Feature request** form and pick the p
 
 Banners, page headers and section icons are built by `python3 .github/assets/generate.py`; edit that script rather than the SVGs.
 
+The site at https://mcp.usama.dev is built from the marketplace and each plugin folder by `node scripts/build-site.mjs`, so a new plugin appears there on its own. Raising a plugin's `version` in the marketplace publishes a GitHub release tagged `<plugin>@<version>`.
+
 Use a logo only if you own it or its owner allows it, and don't change its colours or shape.
 
 <h2 id="license"><img src=".github/assets/icons/scale.svg" width="22" height="22" alt=""> License</h2>

@@ -1,0 +1,44 @@
+name: Release
+
+# Tags <plugin>@<version> and publishes a GitHub release whenever a plugin's version in the marketplace is new.
+on:
+  push:
+    branches: [main]
+    paths: [".claude-plugin/marketplace.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check before releasing
+        run: node scripts/check.mjs
+      - name: Release new plugin versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node -e 'for (const p of require("./.claude-plugin/marketplace.json").plugins) console.log(`${p.name} ${p.version} ${p.source}`)' |
+          while read -r name version source; do
+            tag="${name}@${version}"
+            if git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
+              echo "${tag} already released"
+              continue
+            fi
+            dir="${source#./}"
+            notes="$(printf '%s %s\n\n- Any MCP client: see the server address in [%s/README.md](%s/README.md)\n- Claude Code: `/plugin marketplace update usamasarwar-mcp`, then `/plugin install %s@usamasarwar-mcp`\n- Skills for any agent: `npx skills add https://github.com/%s/tree/%s/%s`\n' \
+              "$name" "$version" "$dir" "https://github.com/${GITHUB_REPOSITORY}/blob/${tag}/${dir}" "$name" "$GITHUB_REPOSITORY" "$tag" "$dir")"
+            gh release create "$tag" --target "$GITHUB_SHA" --title "${name} ${version}" --notes "$notes" --generate-notes
+          done
