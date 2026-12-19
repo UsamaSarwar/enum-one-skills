@@ -77,7 +77,8 @@ Open an issue with the **Bug report** or **Feature request** form and pick the p
        <b>Server</b>&nbsp; <code>https://…/mcp</code><br>
        <b>Claude Code</b>&nbsp; <code>/plugin install <plugin>@usamasarwar-mcp</code>
        <br><br>
-       <a href="<plugin>/">Folder</a> · <a href="https://…">Docs</a>
+       <a href="<plugin>/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/folder-dark.svg"><img src=".github/assets/buttons/folder-light.svg" height="34" alt="Folder"></picture></a>
+       <a href="https://…"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/docs-dark.svg"><img src=".github/assets/buttons/docs-light.svg" height="34" alt="Docs"></picture></a>
      </td>
    </tr>
    ```

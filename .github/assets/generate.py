@@ -106,3 +106,67 @@ for mode in T:
 for n in ["rocket", "blocks", "folder-tree", "git-pull-request", "shield-check", "scale", "heart-handshake", "map", "terminal", "package", "lock", "circle-check", "users", "book-open", "sparkles", "server", "plug"]:
   open(f"{OUT}/icons/{n}.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{A2}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{I[n]}</svg>\n')
 print(f"Wrote the banner, {len(PAGES)} page headers and the icons to {OUT}")
+
+
+# Buttons and cards for the Markdown: links drawn as pills, so they line up with their icons and carry no underline.
+def text_width(s, size):
+  w = 0
+  for ch in s:
+    if ch in "iljtf'.,:;|! ": w += .32
+    elif ch in "mwMW": w += .86
+    elif ch.isupper(): w += .68
+    else: w += .56
+  return w * size
+
+def button(mode, name, label, primary=False):
+  t, h, size = T[mode], 40, 15
+  w = round(20 + 18 + 8 + text_width(label, size) + 22)
+  if primary:
+    fill = f'<rect width="{w}" height="{h}" rx="{h/2}" fill="url(#accent)"/><rect width="{w}" height="{h}" rx="{h/2}" fill="url(#sheen)"/><rect x=".75" y=".75" width="{w-1.5}" height="{h-1.5}" rx="{h/2-.75}" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>'
+    ink, glyph = "#fff", "#fff"
+  else:
+    fill = f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="{h/2-.5}" fill="{t["bg"]}" stroke="{t["edge"]}" stroke-opacity="{t["edgeop"]+.08}"/><rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="{h/2-.5}" fill="{A2}" fill-opacity=".06"/>'
+    ink, glyph = t["fg"], A2
+  return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{label}">
+<defs><linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{A1}"/><stop offset="1" stop-color="{A2}"/></linearGradient><linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+{fill}
+{icon(name, 20, 11, 18, glyph, 2)}
+<text x="46" y="25.5" font-family="{FONT}" font-size="{size}" font-weight="600" fill="{ink}">{label}</text>
+</svg>
+'''
+
+def card(mode, name, title, lines):
+  t, w, h = T[mode], 400, 168
+  body = "".join(f'<text x="28" y="{122 + i*24}" font-family="{FONT}" font-size="16" fill="{t["muted"]}">{l}</text>' for i, l in enumerate(lines))
+  return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">
+{defs(t, w, h)}
+{backdrop(t, w, h, (380, 0, 220, 140), (0, 200, 120, 80))}
+{hero_tile(28, 26, 48, name)}
+<text x="94" y="58" font-family="{FONT}" font-size="22" font-weight="700" letter-spacing="-.3" fill="{t['fg']}">{title}</text>
+{icon("arrow-up-right", 356, 30, 18, t['muted'], 2)}
+{body}
+</svg>
+'''
+
+BUTTONS = {
+  "website": ("globe", "Website", True),
+  "quick-start": ("rocket", "Quick start", False),
+  "plugins": ("blocks", "Plugins", False),
+  "contributing": ("git-pull-request", "Contributing", False),
+  "contact": ("mail", "Contact", False),
+  "folder": ("folder-tree", "Folder", False),
+  "docs": ("book-open", "Docs", False),
+}
+CARDS = {
+  "contributing": ("git-pull-request", "Contributing", ["Report a bug, suggest a skill", "or add a new plugin."]),
+  "security": ("shield-check", "Security", ["Report vulnerabilities privately,", "never in a public issue."]),
+  "code-of-conduct": ("heart-handshake", "Code of conduct", ["Be kind, assume good intent,", "keep it about the work."]),
+}
+os.makedirs(f"{OUT}/buttons", exist_ok=True)
+os.makedirs(f"{OUT}/cards", exist_ok=True)
+for mode in T:
+  for slug, (n, label, primary) in BUTTONS.items():
+    open(f"{OUT}/buttons/{slug}-{mode}.svg", "w").write(button(mode, n, label, primary))
+  for slug, (n, title, lines) in CARDS.items():
+    open(f"{OUT}/cards/{slug}-{mode}.svg", "w").write(card(mode, n, title, lines))
+print(f"Wrote {len(BUTTONS)} buttons and {len(CARDS)} cards")

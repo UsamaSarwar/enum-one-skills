@@ -13,13 +13,11 @@
 </p>
 
 <p align="center">
-  <a href="https://mcp.usama.dev"><b>Website</b></a> ·
-  <a href="#quick-start"><b>Quick start</b></a> ·
-  <a href="#plugins"><b>Plugins</b></a> ·
-  <a href="#whats-in-a-plugin"><b>What's in a plugin</b></a> ·
-  <a href="#repository-layout"><b>Layout</b></a> ·
-  <a href="CONTRIBUTING.md"><b>Contributing</b></a> ·
-  <a href="#contact"><b>Contact</b></a>
+  <a href="https://mcp.usama.dev"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/website-dark.svg"><img src=".github/assets/buttons/website-light.svg" height="40" alt="Website"></picture></a>
+  <a href="#quick-start"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/quick-start-dark.svg"><img src=".github/assets/buttons/quick-start-light.svg" height="40" alt="Quick start"></picture></a>
+  <a href="#plugins"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/plugins-dark.svg"><img src=".github/assets/buttons/plugins-light.svg" height="40" alt="Plugins"></picture></a>
+  <a href="CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/contributing-dark.svg"><img src=".github/assets/buttons/contributing-light.svg" height="40" alt="Contributing"></picture></a>
+  <a href="#contact"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/contact-dark.svg"><img src=".github/assets/buttons/contact-light.svg" height="40" alt="Contact"></picture></a>
 </p>
 
 <br>
@@ -72,7 +70,8 @@ npx skills add https://github.com/UsamaSarwar/mcp/tree/main/<plugin>
       <b>Server</b>&nbsp; <code>https://one.enumdigital.com/api/mcp</code><br>
       <b>Claude Code</b>&nbsp; <code>/plugin install enum-one@usamasarwar-mcp</code>
       <br><br>
-      <a href="enum-one/">Folder</a> · <a href="https://one.enumdigital.com/docs/mcp">Docs</a>
+      <a href="enum-one/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/folder-dark.svg"><img src=".github/assets/buttons/folder-light.svg" height="34" alt="Folder"></picture></a>
+      <a href="https://one.enumdigital.com/docs/mcp"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/buttons/docs-dark.svg"><img src=".github/assets/buttons/docs-light.svg" height="34" alt="Docs"></picture></a>
     </td>
   </tr>
 </table>
@@ -119,22 +118,11 @@ npx skills add https://github.com/UsamaSarwar/mcp/tree/main/<plugin>
 
 <h2 id="community"><img src=".github/assets/icons/users.svg" width="22" height="22" alt=""> Community</h2>
 
-<table>
-  <tr>
-    <td width="33%" valign="top">
-      <img src=".github/assets/icons/git-pull-request.svg" width="20" height="20" alt="">&nbsp; <a href="CONTRIBUTING.md"><b>Contributing</b></a><br>
-      <sub>Report a bug, suggest a skill or add a new plugin.</sub>
-    </td>
-    <td width="33%" valign="top">
-      <img src=".github/assets/icons/shield-check.svg" width="20" height="20" alt="">&nbsp; <a href="SECURITY.md"><b>Security</b></a><br>
-      <sub>Report vulnerabilities privately, never in a public issue.</sub>
-    </td>
-    <td width="33%" valign="top">
-      <img src=".github/assets/icons/heart-handshake.svg" width="20" height="20" alt="">&nbsp; <a href="CODE_OF_CONDUCT.md"><b>Code of conduct</b></a><br>
-      <sub>Be kind, assume good intent, keep it about the work.</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="CONTRIBUTING.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/cards/contributing-dark.svg"><img src=".github/assets/cards/contributing-light.svg" width="32%" alt="Contributing: report a bug, suggest a skill or add a new plugin"></picture></a>
+  <a href="SECURITY.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/cards/security-dark.svg"><img src=".github/assets/cards/security-light.svg" width="32%" alt="Security: report vulnerabilities privately"></picture></a>
+  <a href="CODE_OF_CONDUCT.md"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/cards/code-of-conduct-dark.svg"><img src=".github/assets/cards/code-of-conduct-light.svg" width="32%" alt="Code of conduct: be kind, assume good intent"></picture></a>
+</p>
 
 <h2 id="license"><img src=".github/assets/icons/scale.svg" width="22" height="22" alt=""> License</h2>
 
