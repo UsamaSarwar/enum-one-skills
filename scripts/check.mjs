@@ -41,7 +41,7 @@ if (market) {
     if (!existsSync(path.join(root, dir, "README.md"))) fail(dir, "README.md is missing");
     const logo = ["svg", "png"].map((x) => `${dir}/assets/logo.${x}`).find((p) => existsSync(path.join(root, p)));
     if (!logo) fail(dir, "assets/logo.svg (or .png) is missing");
-    else if (!readme.includes(`src="${logo}"`)) fail("README.md", `no card with ${logo} for ${entry.name}`);
+    else if (!readme.includes(`.github/assets/plugins/${entry.name}-light.svg`)) fail("README.md", `no card for ${entry.name} (run python3 .github/assets/generate.py and add it to the Plugins section)`);
     for (const [p, text] of forms) if (!text.includes(`- ${entry.name}\n`)) fail(p, `${entry.name} isn't in the plugin dropdown`);
 
     const skillsDir = path.join(root, dir, "skills");

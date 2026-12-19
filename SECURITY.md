@@ -3,7 +3,7 @@
   <img alt="Security: how to report a vulnerability privately, and what's in scope" src=".github/assets/header-security-light.svg" width="100%">
 </picture>
 
-<h2 id="reporting"><img src=".github/assets/icons/lock.svg" width="22" height="22" alt=""> Reporting a vulnerability</h2>
+<h2 id="reporting"><img src=".github/assets/icons/lock.svg" width="22" height="22" align="absmiddle" alt=""> Reporting a vulnerability</h2>
 
 > [!IMPORTANT]
 > Please don't open a public issue for a security problem.
@@ -23,7 +23,7 @@ Include:
 
 Problems in a tool's own service, such as the ENUM One app or its MCP server at `one.enumdigital.com`, can go to the same place and will be passed on to that tool's team.
 
-<h2 id="what-happens-next"><img src=".github/assets/icons/circle-check.svg" width="22" height="22" alt=""> What happens next</h2>
+<h2 id="what-happens-next"><img src=".github/assets/icons/circle-check.svg" width="22" height="22" align="absmiddle" alt=""> What happens next</h2>
 
 | Step | When |
 |---|---|
@@ -33,7 +33,7 @@ Problems in a tool's own service, such as the ENUM One app or its MCP server at 
 
 Please give us a chance to fix the problem before you talk about it in public.
 
-<h2 id="scope"><img src=".github/assets/icons/shield-check.svg" width="22" height="22" alt=""> Scope</h2>
+<h2 id="scope"><img src=".github/assets/icons/shield-check.svg" width="22" height="22" align="absmiddle" alt=""> Scope</h2>
 
 | In scope | Out of scope |
 |---|---|
@@ -41,6 +41,6 @@ Please give us a chance to fix the problem before you talk about it in public.
 | Skill instructions that could make an agent leak data or act without the person's confirmation | Reports from automated scanners with no working example |
 | | Rate limits, spam or social engineering |
 
-<h2 id="supported-versions"><img src=".github/assets/icons/package.svg" width="22" height="22" alt=""> Supported versions</h2>
+<h2 id="supported-versions"><img src=".github/assets/icons/package.svg" width="22" height="22" align="absmiddle" alt=""> Supported versions</h2>
 
 Only the latest version of each plugin gets fixes. Update with `/plugin marketplace update usamasarwar-mcp`.

@@ -130,7 +130,18 @@ details li span{color:var(--muted)}
 .plugin footer a{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;text-decoration:none;color:var(--accent)}
 .soon{align-self:start;min-height:220px;border:1px dashed var(--line);border-radius:18px;padding:22px;display:grid;place-items:center;text-align:center;color:var(--muted)}
 pre{background:var(--code);border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow-x:auto;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace}
-.site-footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 48px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.site-footer{margin-top:56px;padding:40px 0 32px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;gap:32px;grid-template-columns:1.6fr repeat(3,1fr)}
+@media (max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+@media (max-width:480px){.foot-grid{grid-template-columns:1fr}}
+.foot-brand p{color:var(--muted);font-size:14px;margin:12px 0 16px;max-width:320px}
+.foot-grid nav{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;padding:0}
+.foot-grid h3{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 4px}
+.foot-grid nav a{display:inline-flex;align-items:center;gap:8px;font-size:14px;text-decoration:none;color:var(--fg)}
+.foot-grid nav a:hover{color:var(--accent)}
+.foot-grid nav .icon{width:16px;height:16px;color:var(--accent)}
+.foot-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.foot-bar a{color:var(--muted)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -176,9 +187,38 @@ pre{background:var(--code);border:1px solid var(--line);border-radius:14px;paddi
 </main>
 
 <footer class="site-footer">
-  <span>Built and maintained by <a href="https://www.usama.dev">Usama Sarwar</a>. MIT licensed. Each tool's name and logo belong to its owner.</span>
-  <span><a href="mailto:contact@usama.dev">contact@usama.dev</a> · WhatsApp @UsamaSarwar · <a href="https://www.usama.dev">www.usama.dev</a></span>
-  <span><a href="https://github.com/${REPO}/blob/main/CONTRIBUTING.md">Contributing</a> · <a href="https://github.com/${REPO}/blob/main/SECURITY.md">Security</a></span>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="./"><span class="tile">${icon("plug")}</span>MCP Marketplace</a>
+      <p>MCP servers, plugins and agent skills for any AI app. An independent project by Usama Sarwar.</p>
+      <a class="btn primary" href="https://github.com/${REPO}">${icon("star")}Star on GitHub</a>
+    </div>
+    <nav aria-label="Marketplace">
+      <h3>Marketplace</h3>
+      <a href="#plugins">${icon("blocks")}Plugins</a>
+      <a href="#connect">${icon("plug")}Connect an AI app</a>
+      <a href="https://github.com/${REPO}/releases">${icon("package")}Releases</a>
+      <a href="https://github.com/${REPO}">${icon("git-branch")}Source code</a>
+    </nav>
+    <nav aria-label="Community">
+      <h3>Community</h3>
+      <a href="https://github.com/${REPO}/blob/main/CONTRIBUTING.md">${icon("git-pull-request")}Contributing</a>
+      <a href="https://github.com/${REPO}/issues/new/choose">${icon("circle-check")}Open an issue</a>
+      <a href="https://github.com/${REPO}/blob/main/SECURITY.md">${icon("shield-check")}Security</a>
+      <a href="https://github.com/${REPO}/blob/main/CODE_OF_CONDUCT.md">${icon("heart-handshake")}Code of conduct</a>
+    </nav>
+    <nav aria-label="Contact">
+      <h3>Contact</h3>
+      <a href="mailto:contact@usama.dev">${icon("mail")}contact@usama.dev</a>
+      <a href="https://wa.me/UsamaSarwar">${icon("message-circle")}WhatsApp @UsamaSarwar</a>
+      <a href="https://www.usama.dev">${icon("globe")}www.usama.dev</a>
+      <a href="https://github.com/UsamaSarwar">${icon("git-branch")}@UsamaSarwar</a>
+    </nav>
+  </div>
+  <div class="foot-bar">
+    <span>© ${new Date().getFullYear()} Usama Sarwar · <a href="https://github.com/${REPO}/blob/main/LICENSE">MIT license</a></span>
+    <span>Each tool's name and logo belong to its owner. Icons by <a href="https://lucide.dev">Lucide</a>.</span>
+  </div>
 </footer>
 </div>
 <script>

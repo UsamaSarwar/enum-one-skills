@@ -33,7 +33,7 @@ def defs(t, w, h):
   <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".55" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
   <mask id="dotmask"><rect width="{w}" height="{h}" fill="url(#fade)"/></mask>
   <clipPath id="frame"><rect width="{w}" height="{h}" rx="20"/></clipPath>
-  <filter id="lift" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#3a2a9e" flood-opacity=".35"/></filter>
+  <filter id="lift" x="-80%" y="-80%" width="260%" height="260%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#3a2a9e" flood-opacity=".35"/></filter>
 </defs>'''
 
 def backdrop(t, w, h, g1, g2):
@@ -135,15 +135,15 @@ def button(mode, name, label, primary=False):
 </svg>
 '''
 
-def card(mode, name, title, lines):
-  t, w, h = T[mode], 400, 168
-  body = "".join(f'<text x="28" y="{122 + i*24}" font-family="{FONT}" font-size="16" fill="{t["muted"]}">{l}</text>' for i, l in enumerate(lines))
+def card(mode, name, title, lines, link=True, w=400):
+  t, h = T[mode], 168 if w >= 400 else 150
+  body = "".join(f'<text x="28" y="{(122 if w >= 400 else 108) + i*24}" font-family="{FONT}" font-size="16" fill="{t["muted"]}">{l}</text>' for i, l in enumerate(lines))
   return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}">
 {defs(t, w, h)}
-{backdrop(t, w, h, (380, 0, 220, 140), (0, 200, 120, 80))}
+{backdrop(t, w, h, (w - 20, 0, 220, 140), (0, 200, 120, 80))}
 {hero_tile(28, 26, 48, name)}
-<text x="94" y="58" font-family="{FONT}" font-size="22" font-weight="700" letter-spacing="-.3" fill="{t['fg']}">{title}</text>
-{icon("arrow-up-right", 356, 30, 18, t['muted'], 2)}
+<text x="94" y="58" font-family="{FONT}" font-size="{22 if w >= 400 else 20}" font-weight="700" letter-spacing="-.3" fill="{t['fg']}">{title}</text>
+{icon("arrow-up-right", w - 40, 30, 18, t['muted'], 2) if link else ""}
 {body}
 </svg>
 '''
@@ -167,10 +167,20 @@ BUTTONS = {
   "usama-dev": ("globe", "www.usama.dev", False),
   "github": ("git-branch", "GitHub @UsamaSarwar", False),
 }
+# Three across: drawn 300 wide so their text stays readable at a third of the page.
 CARDS = {
   "contributing": ("git-pull-request", "Contributing", ["Report a bug, suggest a skill", "or add a new plugin."]),
-  "security": ("shield-check", "Security", ["Report vulnerabilities privately,", "never in a public issue."]),
+  "security": ("shield-check", "Security", ["Report vulnerabilities", "privately, never in public."]),
   "code-of-conduct": ("heart-handshake", "Code of conduct", ["Be kind, assume good intent,", "keep it about the work."]),
+}
+FEATURES = {
+  "any-client": ("plug", "Any MCP client", ["Claude, ChatGPT, Cursor and", "more: add the server address."], 300),
+  "claude-code": ("terminal", "Claude Code", ["Add the marketplace once,", "then /plugin install."], 300),
+  "any-agent": ("sparkles", "Any agent", ["Codex, Gemini CLI and more:", "add skills with npx skills."], 300),
+  "mcp-server": ("server", "MCP server", ["A remote server any AI app connects", "to, plus a .mcp.json for Claude Code."], 400),
+  "agent-skills": ("sparkles", "Agent skills", ["One SKILL.md per area: which tools", "to call, in what order, what to confirm."], 400),
+  "one-line-install": ("terminal", "One-line install", ["A server address, a Claude Code", "plugin and a skills folder."], 400),
+  "logo-and-docs": ("book-open", "Logo and docs", ["A README with install steps and", "skills, and the logo in assets/."], 400),
 }
 os.makedirs(f"{OUT}/buttons", exist_ok=True)
 os.makedirs(f"{OUT}/cards", exist_ok=True)
@@ -178,5 +188,85 @@ for mode in T:
   for slug, (n, label, primary) in BUTTONS.items():
     open(f"{OUT}/buttons/{slug}-{mode}.svg", "w").write(button(mode, n, label, primary))
   for slug, (n, title, lines) in CARDS.items():
-    open(f"{OUT}/cards/{slug}-{mode}.svg", "w").write(card(mode, n, title, lines))
+    open(f"{OUT}/cards/{slug}-{mode}.svg", "w").write(card(mode, n, title, lines, w=300))
+  for slug, (n, title, lines, w) in FEATURES.items():
+    open(f"{OUT}/cards/{slug}-{mode}.svg", "w").write(card(mode, n, title, lines, link=False, w=w))
 print(f"Wrote {len(BUTTONS)} buttons and {len(CARDS)} cards")
+
+
+# One card per plugin in the marketplace, drawn from its folder: logo, name, chips, description, server and install.
+import base64, re
+MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+REPO_ROOT = os.path.dirname(os.path.dirname(OUT))
+
+def wrap(text, size, width):
+  lines, line = [], ""
+  for word in text.split():
+    test = f"{line} {word}".strip()
+    if text_width(test, size) > width and line:
+      lines.append(line); line = word
+    else:
+      line = test
+  return lines + ([line] if line else [])
+
+def esc(s):
+  return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+def logo_element(path, x, y, size):
+  raw = open(path, "rb").read()
+  if path.endswith(".svg"):
+    svg = raw.decode()
+    view = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    inner = re.sub(r"^<svg[^>]*>|</svg>\s*$", "", svg.strip())
+    return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="{view}">{inner}</svg>'
+  return f'<image x="{x}" y="{y}" width="{size}" height="{size}" href="data:image/png;base64,{base64.b64encode(raw).decode()}"/>'
+
+def plugin_card(mode, p):
+  t, w = T[mode], 880
+  desc = wrap(p["description"], 17, w - 200)
+  y_desc = 152
+  y_rows = y_desc + len(desc) * 26 + 18
+  rows = [("SERVER ADDRESS", p["server"]), ("CLAUDE CODE", f'/plugin install {p["name"]}@{p["market"]}')]
+  rows = [r for r in rows if r[1]]
+  h = y_rows + len(rows) * 58 + 18
+  chips, cx = "", 168
+  for label in p["chips"]:
+    cw = text_width(label, 13) + 24
+    chips += f'<rect x="{cx}" y="84" width="{cw:.0f}" height="26" rx="13" fill="{A2}" fill-opacity=".14" stroke="{A2}" stroke-opacity=".35"/><text x="{cx + cw/2:.0f}" y="101.5" text-anchor="middle" font-family="{FONT}" font-size="13" font-weight="600" fill="{t["eyebrow"]}">{esc(label)}</text>'
+    cx += cw + 8
+  body = "".join(f'<text x="168" y="{y_desc + i*26}" font-family="{FONT}" font-size="17" fill="{t["muted"]}">{esc(l)}</text>' for i, l in enumerate(desc))
+  fields = ""
+  for i, (label, value) in enumerate(rows):
+    fy = y_rows + i * 58
+    fields += f'''<text x="168" y="{fy + 12}" font-family="{FONT}" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="{t["muted"]}">{label}</text>
+<rect x="168" y="{fy + 20}" width="{w - 200}" height="32" rx="10" fill="{t["dot"]}" fill-opacity="{.05 if mode == "dark" else .04}" stroke="{t["edge"]}" stroke-opacity="{t["edgeop"]}"/>
+<text x="182" y="{fy + 41}" font-family="{MONO}" font-size="14.5" fill="{t["fg"]}">{esc(value)}</text>'''
+  return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(p["title"])}">
+{defs(t, w, h)}
+{backdrop(t, w, h, (w - 60, 0, 360, 220), (0, h, 220, 160))}
+<g filter="url(#lift)">{logo_element(p["logo"], 32, 32, 112)}</g>
+<text x="168" y="66" font-family="{FONT}" font-size="30" font-weight="800" letter-spacing="-.6" fill="{t["fg"]}">{esc(p["title"])}</text>
+{icon("arrow-up-right", w - 52, 32, 20, t["muted"], 2)}
+{chips}
+{body}
+{fields}
+</svg>
+'''
+
+market = json.load(open(f"{REPO_ROOT}/.claude-plugin/marketplace.json"))
+os.makedirs(f"{OUT}/plugins", exist_ok=True)
+for entry in market["plugins"]:
+  d = os.path.join(REPO_ROOT, entry["source"][2:])
+  logo = next((f"{d}/assets/logo.{x}" for x in ("svg", "png") if os.path.exists(f"{d}/assets/logo.{x}")), None)
+  if not logo: continue
+  mcp = json.load(open(f"{d}/.mcp.json")) if os.path.exists(f"{d}/.mcp.json") else {}
+  server = next((s.get("url") for s in mcp.get("mcpServers", {}).values() if s.get("url")), None)
+  skills = len(os.listdir(f"{d}/skills")) if os.path.isdir(f"{d}/skills") else 0
+  readme = open(f"{d}/README.md").read() if os.path.exists(f"{d}/README.md") else ""
+  h1 = re.search(r"<h1[^>]*>([^<]+)</h1>|^# (.+)$", readme, re.M)
+  title = re.sub(r"\s+MCP$", "", (h1.group(1) or h1.group(2)).strip()) if h1 else entry["name"]
+  chips = [f'v{entry["version"]}'] + (["Remote MCP", "OAuth"] if server else []) + ([f"{skills} skills"] if skills else [])
+  p = dict(name=entry["name"], market=market["name"], title=title, description=entry["description"], server=server, logo=logo, chips=chips)
+  for mode in T:
+    open(f"{OUT}/plugins/{entry['name']}-{mode}.svg", "w").write(plugin_card(mode, p))
+print(f"Wrote {len(market['plugins'])} plugin card(s)")

@@ -5,11 +5,11 @@
 
 This project follows the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/). Everyone who takes part in issues, pull requests and discussions agrees to it.
 
-<h2 id="our-pledge"><img src=".github/assets/icons/heart-handshake.svg" width="22" height="22" alt=""> Our pledge</h2>
+<h2 id="our-pledge"><img src=".github/assets/icons/heart-handshake.svg" width="22" height="22" align="absmiddle" alt=""> Our pledge</h2>
 
 We want taking part to be free of harassment for everyone, whatever their age, body size, visible or invisible disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, caste, colour, religion, or sexual identity and orientation.
 
-<h2 id="our-standards"><img src=".github/assets/icons/users.svg" width="22" height="22" alt=""> Our standards</h2>
+<h2 id="our-standards"><img src=".github/assets/icons/users.svg" width="22" height="22" align="absmiddle" alt=""> Our standards</h2>
 
 <table>
   <tr>
@@ -38,7 +38,7 @@ We want taking part to be free of harassment for everyone, whatever their age, b
   </tr>
 </table>
 
-<h2 id="enforcement"><img src=".github/assets/icons/scale.svg" width="22" height="22" alt=""> Enforcement</h2>
+<h2 id="enforcement"><img src=".github/assets/icons/scale.svg" width="22" height="22" align="absmiddle" alt=""> Enforcement</h2>
 
 Report unacceptable behaviour by email:
 
@@ -53,6 +53,6 @@ Every report is reviewed quickly and fairly, and kept confidential. Maintainers 
 | **3. Temporary ban** | No interaction with the project for a set time. |
 | **4. Permanent ban** | No interaction with the project at all. |
 
-<h2 id="attribution"><img src=".github/assets/icons/book-open.svg" width="22" height="22" alt=""> Attribution</h2>
+<h2 id="attribution"><img src=".github/assets/icons/book-open.svg" width="22" height="22" align="absmiddle" alt=""> Attribution</h2>
 
 Adapted from the [Contributor Covenant](https://www.contributor-covenant.org), version 2.1, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
