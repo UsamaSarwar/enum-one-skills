@@ -1,18 +1,39 @@
-# Security
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/header-security-dark.svg">
+  <img alt="Security: how to report a vulnerability privately, and what's in scope" src=".github/assets/header-security-light.svg" width="100%">
+</picture>
 
-## Reporting a problem
+<h2 id="reporting"><img src=".github/assets/icons/lock.svg" width="22" height="22" alt=""> Reporting a vulnerability</h2>
 
-Please don't open a public issue for a security problem. Report it privately through GitHub instead: **Security → Report a vulnerability** on this repo. You'll get a reply within five working days.
+> [!IMPORTANT]
+> Please don't open a public issue for a security problem.
 
-Include the tool's folder, what you found, how to reproduce it, and what it could let someone do.
+Report it privately on GitHub: **[Security → Report a vulnerability](https://github.com/UsamaSarwar/mcp/security/advisories/new)**. Include:
 
-Problems in the ENUM One app or its MCP server (`one.enumdigital.com`), not only in this plugin, can go to the same place; they reach the same team.
+- the plugin's folder,
+- what you found and how to reproduce it,
+- what it could let someone do.
 
-## What's in scope
+Problems in a tool's own service, such as the ENUM One app or its MCP server at `one.enumdigital.com`, can go to the same place. They reach the same team.
 
-- The plugins, skills and MCP configuration in this repo.
-- Instructions in a skill that could make an agent leak data or act without the person's confirmation.
+<h2 id="what-happens-next"><img src=".github/assets/icons/circle-check.svg" width="22" height="22" alt=""> What happens next</h2>
 
-## Supported versions
+| Step | When |
+|---|---|
+| We confirm we got your report | within 5 working days |
+| We tell you whether it's confirmed and how we'll fix it | after we've reproduced it |
+| We release the fix and credit you, if you'd like | as soon as the fix ships |
 
-Only the latest version of each tool's plugin gets fixes.
+Please give us a chance to fix the problem before you talk about it in public.
+
+<h2 id="scope"><img src=".github/assets/icons/shield-check.svg" width="22" height="22" alt=""> Scope</h2>
+
+| In scope | Out of scope |
+|---|---|
+| The plugins, skills and MCP configuration in this repo | Problems that need a stolen device or account |
+| Skill instructions that could make an agent leak data or act without the person's confirmation | Reports from automated scanners with no working example |
+| | Rate limits, spam or social engineering |
+
+<h2 id="supported-versions"><img src=".github/assets/icons/package.svg" width="22" height="22" alt=""> Supported versions</h2>
+
+Only the latest version of each plugin gets fixes. Update with `/plugin marketplace update usamasarwar-mcp`.

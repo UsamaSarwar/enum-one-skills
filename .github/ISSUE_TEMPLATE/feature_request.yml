@@ -5,10 +5,10 @@ body:
   - type: dropdown
     id: tool
     attributes:
-      label: Tool
+      label: Plugin
       options:
         - enum-one
-        - A new tool
+        - A new plugin
         - Other (say which below)
     validations:
       required: true

@@ -1,50 +1,89 @@
-# Contributing
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/header-contributing-dark.svg">
+  <img alt="Contributing: report bugs, suggest skills, and add new tools to the marketplace" src=".github/assets/header-contributing-light.svg" width="100%">
+</picture>
 
-Thanks for helping. This repo holds MCP servers, Claude Code plugins and agent skills, one folder per tool.
+Thanks for helping. This repo is a Claude Code plugin marketplace: MCP servers, plugins and agent skills, one folder per tool.
 
-## Layout
+<table>
+  <tr>
+    <td align="center" width="25%"><a href="#report-a-bug-or-ask-for-something"><img src=".github/assets/icons/map.svg" width="22" height="22" alt=""><br><b>Report or suggest</b></a></td>
+    <td align="center" width="25%"><a href="#pull-requests"><img src=".github/assets/icons/git-pull-request.svg" width="22" height="22" alt=""><br><b>Pull requests</b></a></td>
+    <td align="center" width="25%"><a href="#writing-skills"><img src=".github/assets/icons/sparkles.svg" width="22" height="22" alt=""><br><b>Writing skills</b></a></td>
+    <td align="center" width="25%"><a href="#adding-a-plugin"><img src=".github/assets/icons/blocks.svg" width="22" height="22" alt=""><br><b>Adding a plugin</b></a></td>
+  </tr>
+</table>
 
-```
-.claude-plugin/marketplace.json   the marketplace: one entry per tool folder
-<tool>/
-  .claude-plugin/plugin.json      plugin name, version, description
-  .mcp.json                       the tool's MCP server, if it has one
-  skills/<skill>/SKILL.md         one folder per skill
-  README.md                       what it does and how to install it
-  LICENSE                         optional; the root LICENSE applies otherwise
-```
+<h2 id="report-a-bug-or-ask-for-something"><img src=".github/assets/icons/map.svg" width="22" height="22" alt=""> Report a bug or ask for something</h2>
 
-## Report a bug or ask for something
+Open an issue with the **Bug report** or **Feature request** form and pick the plugin it's about. For a problem in the tool itself rather than its plugin (for example the ENUM One app), use that tool's own support or docs.
 
-Open an issue with the bug report or feature request form, and pick the tool it's about. For ENUM One itself (the app, not this plugin), use the in-app support or the docs at https://one.enumdigital.com/docs.
+> [!CAUTION]
+> Never paste API keys, MCP keys, tokens or customer data into an issue. Report security problems privately, as [SECURITY.md](SECURITY.md) explains.
 
-Never paste API keys, MCP keys, tokens or customer data into an issue.
-
-## Pull requests
+<h2 id="pull-requests"><img src=".github/assets/icons/git-pull-request.svg" width="22" height="22" alt=""> Pull requests</h2>
 
 1. Fork the repo and make a branch.
-2. Keep each pull request to one tool.
-3. Check the plugin and the marketplace still load:
+2. Keep each pull request to one plugin.
+3. Check the marketplace and the plugin still load:
    ```
    claude plugin validate .
-   claude plugin validate ./<tool>
+   claude plugin validate ./<plugin>
    ```
-   Then try it locally: `/plugin marketplace add ./` and `/plugin install <tool>@usamasarwar-mcp`.
-4. Bump `version` in the tool's `plugin.json` and its marketplace entry when its behaviour changes.
-5. Open the pull request and fill in the template.
+4. Try it locally in Claude Code:
+   ```
+   /plugin marketplace add ./
+   /plugin install <plugin>@usamasarwar-mcp
+   ```
+5. Bump `version` in the plugin's `plugin.json` and its marketplace entry when its behaviour changes.
+6. Open the pull request and fill in the template.
 
-### The enum-one folder
+> [!NOTE]
+> `enum-one/` is generated from the ENUM One source and replaced on each release. Pull requests to it are welcome: they're copied into the source, so the next release keeps your change.
 
-`enum-one/` is generated from the ENUM One source and replaced on each release. Pull requests to it are welcome: they're copied into the source, so the next release keeps your change.
-
-### Writing skills
+<h2 id="writing-skills"><img src=".github/assets/icons/sparkles.svg" width="22" height="22" alt=""> Writing skills</h2>
 
 - `SKILL.md` starts with front matter holding `name` (the folder name) and a `description` that says when to use the skill.
 - Write for the agent that reads it: what to call, in what order, and what to confirm with the person first.
 - Name only tools the MCP server really has, and keep secrets out of examples.
+- Ask before anything that deletes, sends or changes access.
 
-## Adding a tool
+<h2 id="adding-a-plugin"><img src=".github/assets/icons/blocks.svg" width="22" height="22" alt=""> Adding a plugin</h2>
 
-Add a folder with the layout above, add its entry to `.claude-plugin/marketplace.json` (`"source": "./<tool>"`) and a section to the root README.
+1. Add a folder named after the plugin, with this layout:
+   ```
+   <plugin>/
+   ├── .claude-plugin/plugin.json      name, version, description
+   ├── .mcp.json                       the tool's MCP server, if it has one
+   ├── assets/logo.svg                 square logo, SVG (or a PNG of at least 256 × 256)
+   ├── skills/<skill>/SKILL.md
+   ├── README.md                       logo, install steps, skill list
+   └── LICENSE                         optional; the root LICENSE applies otherwise
+   ```
+2. Add its entry to [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json):
+   ```json
+   { "name": "<plugin>", "source": "./<plugin>", "description": "…", "version": "0.1.0" }
+   ```
+3. Add its card to the **Plugins** table in the [README](README.md), with the logo:
+   ```html
+   <tr>
+     <td width="120" align="center">
+       <a href="<plugin>/"><img src="<plugin>/assets/logo.svg" width="80" height="80" alt="<Tool> logo"></a>
+     </td>
+     <td>
+       <h3><a href="<plugin>/"><Tool></a></h3>
+       One sentence on what it lets an agent do.
+       <br><br>
+       <code>/plugin install <plugin>@usamasarwar-mcp</code>
+       <br><br>
+       <a href="<plugin>/">Folder</a> · <a href="https://…">Docs</a>
+     </td>
+   </tr>
+   ```
+4. Add the plugin to the **Plugin** dropdown in [`.github/ISSUE_TEMPLATE/bug_report.yml`](.github/ISSUE_TEMPLATE/bug_report.yml) and [`feature_request.yml`](.github/ISSUE_TEMPLATE/feature_request.yml).
 
-By contributing you agree your work is licensed under the folder's license (MIT unless the folder says otherwise).
+Use a logo only if you own it or its owner allows it, and don't change its colours or shape.
+
+<h2 id="license"><img src=".github/assets/icons/scale.svg" width="22" height="22" alt=""> License</h2>
+
+By contributing you agree your work is licensed under the plugin folder's license (MIT unless the folder says otherwise).

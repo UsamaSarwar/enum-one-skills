@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="220" viewBox="0 0 1280 220" role="img" aria-label="Code of conduct">
+<defs>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#606EF5"/><stop offset="1" stop-color="#8A60F0"/></linearGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="glow1"><stop offset="0" stop-color="#8A60F0" stop-opacity="0.42"/><stop offset="1" stop-color="#8A60F0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow2"><stop offset="0" stop-color="#606EF5" stop-opacity="0.336"/><stop offset="1" stop-color="#606EF5" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#ffffff" fill-opacity="0.07"/></pattern>
+  <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".55" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+  <mask id="dotmask"><rect width="1280" height="220" fill="url(#fade)"/></mask>
+  <clipPath id="frame"><rect width="1280" height="220" rx="20"/></clipPath>
+  <filter id="lift" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#3a2a9e" flood-opacity=".35"/></filter>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="1280" height="220" fill="#0b0b12"/>
+  <ellipse cx="1120" cy="40" rx="420" ry="220" fill="url(#glow1)"/>
+  <ellipse cx="60" cy="260" rx="300" ry="160" fill="url(#glow2)"/>
+  <rect width="1280" height="220" fill="url(#dots)" mask="url(#dotmask)"/>
+</g>
+<rect x=".5" y=".5" width="1279" height="219" rx="19.5" fill="none" stroke="#ffffff" stroke-opacity="0.14"/>
+<g opacity=".16"><g transform="translate(1030 30) scale(6.666666666666667)" fill="none" stroke="#8A60F0" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></g></g>
+<g filter="url(#lift)"><rect x="72" y="62" width="96" height="96" rx="24.0" fill="url(#accent)"/></g>
+<rect x="72" y="62" width="96" height="96" rx="24.0" fill="url(#sheen)"/>
+<rect x="73.5" y="63.5" width="93" height="93" rx="22.5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>
+<g transform="translate(96.0 86.0) scale(2.0)" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></g>
+<text x="200" y="112" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.2" fill="#f5f5fa">Code of conduct</text>
+<text x="202" y="150" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" fill="#a3a3b8">How we work together in issues, pull requests and discussions.</text>
+</svg>
