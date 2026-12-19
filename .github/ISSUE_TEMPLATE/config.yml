@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: ENUM One docs
+    url: https://one.enumdigital.com/docs/mcp
+    about: How to connect ENUM One's MCP server and what each tool does.
+  - name: Report a security problem
+    url: https://github.com/UsamaSarwar/mcp/security/advisories/new
+    about: Report it privately, not in a public issue.

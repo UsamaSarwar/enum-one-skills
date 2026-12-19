@@ -1,12 +1,15 @@
 {
-  "name": "enum-one-skills",
+  "name": "usamasarwar-mcp",
   "owner": {
-    "name": "Enum Digital"
+    "name": "Usama Sarwar"
+  },
+  "metadata": {
+    "description": "MCP Marketplace by Usama Sarwar: MCP servers, Claude Code plugins and agent skills for the tools I work with. Each tool has one folder with its whole bundle."
   },
   "plugins": [
     {
       "name": "enum-one",
-      "source": "./",
+      "source": "./enum-one",
       "description": "Use ENUM One, the Customer & Revenue Operating System by Enum Digital, from Claude: CRM, deal pipelines, inbox, reports and setup, through its MCP server, with a skill for each area.",
       "version": "0.1.0"
     }

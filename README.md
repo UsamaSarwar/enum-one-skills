@@ -1,41 +1,25 @@
-# ENUM One skills
+# MCP Marketplace by Usama Sarwar
 
-Skills that teach AI agents to use [ENUM One](https://one.enumdigital.com/docs/mcp) through its MCP server, packaged as a Claude Code plugin.
+MCP servers, Claude Code plugins and agent skills for the tools I work with. Each tool has one folder with its whole bundle.
 
-## Install
-
-Claude Code:
+Add the marketplace once in Claude Code, then install the plugins you need:
 
 ```
-/plugin marketplace add UsamaSarwar/enum-one-skills
-/plugin install enum-one@enum-one-skills
+/plugin marketplace add UsamaSarwar/mcp
 ```
 
-The plugin adds the ENUM One MCP server (`https://one.enumdigital.com/api/mcp`); sign in when Claude Code asks. Other agents can install the skills alone with `npx skills add UsamaSarwar/enum-one-skills`.
+Other agents can install a tool's skills alone with `npx skills add https://github.com/UsamaSarwar/mcp/tree/main/<folder>`.
 
-Claude.ai, ChatGPT and Cursor don't need this repository: add the MCP server as a connector and the same skills come with it as prompts. Steps for each app: https://one.enumdigital.com/docs/mcp.
+## enum-one
 
-## Skills
+Use ENUM One, the Customer & Revenue Operating System by Enum Digital, from Claude: CRM, deal pipelines, inbox, reports and setup, through its MCP server, with a skill for each area.
 
-- `enum-one`
-- `enum-one-activities`
-- `enum-one-apps`
-- `enum-one-automation-setup`
-- `enum-one-billing`
-- `enum-one-calendar`
-- `enum-one-configuration`
-- `enum-one-crm`
-- `enum-one-data-migration`
-- `enum-one-data-model`
-- `enum-one-inbox`
-- `enum-one-insights`
-- `enum-one-integrations`
-- `enum-one-onboarding`
-- `enum-one-pipeline-design`
-- `enum-one-team-access`
-- `enum-one-views`
-- `enum-one-visitor`
-- `enum-one-website-tracking`
-- `enum-one-workspace-setup`
+Folder: [`enum-one/`](enum-one/) · Install in Claude Code: `/plugin install enum-one@usamasarwar-mcp`
 
-This repository is generated from the ENUM One source; changes made here are overwritten.
+## Contributing
+
+Bug reports, ideas and pull requests are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). Report security problems privately, as [SECURITY.md](SECURITY.md) explains.
+
+## License
+
+[MIT](LICENSE), unless a tool's folder has its own LICENSE.

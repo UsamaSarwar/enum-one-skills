@@ -1,0 +1,26 @@
+name: Feature request
+description: A new skill, a better instruction, or a new tool for this repo.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options:
+        - enum-one
+        - A new tool
+        - Other (say which below)
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you're trying to do
+      description: The task you want the agent to handle, and where it falls short today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: A skill, a change to one, or a tool you'd like added.
